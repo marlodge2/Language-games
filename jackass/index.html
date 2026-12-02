@@ -198,6 +198,7 @@
       </select>
       <button id="newTopicBtn">New</button>
       <button id="restoreBtn">Restore last</button>
+      <button id="buildNewBtn">Build new category&hellip;</button>
     </div>
     <div class="topic-label" id="topicLabel">Today's topic is: living creatures</div>
     <button id="learnBtn" class="big-button">Click here if you want the computer to learn.</button>
@@ -760,6 +761,12 @@ const CURRENT_KEY = "jackassCurrent";
 const OLD_KEY = "jackassOld";
 const OWNCAT_KEY = "jackassOwnCategory";
 
+// "New" and "Restore last" each act on the current topic only, so the
+// "last" slot is kept separately per topic (0-4, including "Make your
+// own") rather than in one shared OLD_KEY — otherwise starting a New
+// game on Food would overwrite the last Living Creatures game.
+function oldKeyFor(topicId) { return OLD_KEY + "_" + topicId; }
+
 function loadJSON(key) {
   try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; }
 }
@@ -780,6 +787,7 @@ const topicPicker = document.getElementById("topicPicker");
 const topicLabel = document.getElementById("topicLabel");
 const newTopicBtn = document.getElementById("newTopicBtn");
 const restoreBtn = document.getElementById("restoreBtn");
+const buildNewBtn = document.getElementById("buildNewBtn");
 const learnBtn = document.getElementById("learnBtn");
 const writeBtn = document.getElementById("writeBtn");
 const learnLabel = document.getElementById("learnLabel");
@@ -839,8 +847,8 @@ topicPicker.addEventListener("change", async () => {
 });
 
 newTopicBtn.addEventListener("click", async () => {
-  saveJSON(OLD_KEY, game);
   const id = topicIdFor(game.topic);
+  saveJSON(oldKeyFor(id), game);
   if (id === 0) await ensurePeopleData();
   if (id === 4) {
     const own = loadJSON(OWNCAT_KEY);
@@ -853,11 +861,29 @@ newTopicBtn.addEventListener("click", async () => {
 });
 
 restoreBtn.addEventListener("click", () => {
-  const old = loadJSON(OLD_KEY);
-  if (!old) { alert("No previous version to restore yet."); return; }
-  saveJSON(OLD_KEY, game);
+  const id = topicIdFor(game.topic);
+  const old = loadJSON(oldKeyFor(id));
+  if (!old) { alert("No previous version of this topic to restore yet."); return; }
+  saveJSON(oldKeyFor(id), game);
   game = old;
   writeData();
+  refreshLaunch();
+});
+
+buildNewBtn.addEventListener("click", () => {
+  // The wizard replaces whatever custom category is currently stored,
+  // so stash it in topic 4's "last" slot first — Restore Last still
+  // gets you back to it, the same safety net New gives other topics.
+  const existingOwn = loadJSON(OWNCAT_KEY);
+  if (existingOwn) saveJSON(oldKeyFor(4), existingOwn);
+
+  const built = buildOwnCategory();
+  if (!built) return; // user cancelled the wizard partway through
+
+  game = built;
+  saveJSON(OWNCAT_KEY, game);
+  writeData();
+  topicPicker.value = "4";
   refreshLaunch();
 });
 
@@ -876,6 +902,14 @@ function buildOwnCategory() {
   const countableAns = confirm("Will all the items be singular count nouns like 'a cat' or 'a lorry'?\n\nOK = Yes, Cancel = No");
   const countable = countableAns;
 
+  // Count nouns normally take an article ("a cat"), but a category
+  // like Capitals or Famous Rivers is still countable while its
+  // individual items are proper names that never take one ("Paris",
+  // not "a Paris") — so ask separately rather than assuming.
+  const properNames = countable
+    ? confirm("Are the items proper names, like 'Paris' or 'Everest', that would never take A or AN?\n\nOK = Yes, Cancel = No")
+    : false;
+
   const topic = prompt("Complete the sentence: 'Today's topic is ...'");
   if (!topic) return null;
 
@@ -889,11 +923,12 @@ function buildOwnCategory() {
   const super1 = prompt("Complete the sentence: 'Does your ... do something?'");
   if (!super1) return null;
 
-  const exPrompt1 = countable ? `Give me an example of ${super1}. (Include A or AN.)` : `Give me an example of ${super1}.`;
+  const needsArticleHint = countable && !properNames;
+  const exPrompt1 = needsArticleHint ? `Give me an example of ${super1}. (Include A or AN.)` : `Give me an example of ${super1}.`;
   const b = prompt(exPrompt1);
   if (!b) return null;
 
-  const exPrompt2 = countable ? `Give me another example of ${super1}. (Include A or AN.)` : `Give me another example of ${super1}.`;
+  const exPrompt2 = needsArticleHint ? `Give me another example of ${super1}. (Include A or AN.)` : `Give me another example of ${super1}.`;
   const d = prompt(exPrompt2);
   if (!d) return null;
 
@@ -914,7 +949,7 @@ function buildOwnCategory() {
   else { textitems[2] = d; textitems[3] = b; }
 
   return {
-    human: false, countable, topic, superord, super1, total: 3,
+    human: false, countable, properNames, topic, superord, super1, total: 3,
     textitems,
     pointer: { 1: [2, 3, 0, 0], 2: [-1, -1, 1, 2], 3: [-1, -1, 1, 3] },
   };
@@ -947,6 +982,20 @@ function determineGender(nodeIndex) {
     whence = source;
   }
   return whence === 2; // true = male, false = female
+}
+
+// Same walk-up-the-tree approach as determineGender, but stopping one
+// level lower, at the "Is he/she alive" branch (nodes 2/3's own
+// yes/no children, 4/6 for alive and 5/7 for dead) so that newly
+// taught questions about a dead person use "Did" rather than "Does".
+function determineAlive(nodeIndex) {
+  let whence = nodeIndex;
+  while (true) {
+    const source = game.pointer[whence][2];
+    if (source === 2 || source === 3) break;
+    whence = source;
+  }
+  return whence === 4 || whence === 6; // true = alive, false = dead
 }
 
 function startLearning() {
@@ -1072,7 +1121,7 @@ function beginTeaching(fromYesBranch) {
   learnControls.innerHTML = "";
   const input = document.createElement("input");
   input.type = "text";
-  input.value = game.countable ? "a " : "";
+  input.value = game.countable && !game.properNames ? "a " : "";
   const ok = document.createElement("button");
   ok.textContent = "OK";
   ok.addEventListener("click", () => submitAnimal(input.value));
@@ -1084,28 +1133,19 @@ function beginTeaching(fromYesBranch) {
 }
 
 function submitAnimal(raw) {
+  // No auto-added article here: a "countable" category like Food can
+  // still mix mass nouns ("cheese"), singular count nouns ("an
+  // apple") and plurals ("apples"), so whatever article is or isn't
+  // appropriate is down to what was actually typed, not forced.
   newanimal = raw.trim();
   if (newanimal.length <= 2) return;
-  if (game.countable) {
-    const first = newanimal.charAt(0).toLowerCase();
-    const startsWithArticle = newanimal.slice(0, 2).toLowerCase() === "a " || newanimal.slice(0, 3).toLowerCase() === "an ";
-    if (!startsWithArticle) {
-      if ("aei".indexOf(first) >= 0) newanimal = "an " + newanimal;
-      else if (first === "o") {
-        newanimal = (newanimal.slice(0, 3).toLowerCase() === "one" || newanimal.slice(0, 4).toLowerCase() === "once") ? "a " + newanimal : "an " + newanimal;
-      } else if (first === "u") {
-        newanimal = newanimal.slice(0, 3).toLowerCase() === "uni" ? "a " + newanimal : "an " + newanimal;
-      } else {
-        newanimal = "a " + newanimal;
-      }
-    }
-  }
   learnLabel.textContent = `Please give me a question to distinguish ${oldanimal} from ${newanimal}.`;
   learnControls.innerHTML = "";
   const input = document.createElement("input");
   input.type = "text";
   const pronoun = game.human ? (determineGender(current) ? "he" : "she") : "it";
-  input.value = "Does " + pronoun + " ";
+  const aux = game.human && !determineAlive(current) ? "Did" : "Does";
+  input.value = aux + " " + pronoun + " ";
   const ok = document.createElement("button");
   ok.textContent = "OK";
   ok.addEventListener("click", () => submitQuestion(input.value));
