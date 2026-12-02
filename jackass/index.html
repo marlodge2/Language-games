@@ -815,6 +815,10 @@ function showScreen(name) {
 function refreshLaunch() {
   topicPicker.value = String(topicIdFor(game.topic));
   topicLabel.textContent = "Today's topic is: " + game.topic + ".";
+  // Only worth offering once there's an existing custom category to
+  // replace — on first visit, the "Build your own..." dropdown entry
+  // alone is enough to get started.
+  buildNewBtn.style.display = loadJSON(OWNCAT_KEY) ? "" : "none";
 }
 function topicIdFor(topicName) {
   switch (topicName) {
