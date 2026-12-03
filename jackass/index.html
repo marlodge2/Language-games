@@ -760,21 +760,40 @@ function defaultTopicData(topicId) {
 const CURRENT_KEY = "jackassCurrent";
 const OLD_KEY = "jackassOld";
 const OWNCAT_KEY = "jackassOwnCategory";
+const ACTIVE_TOPIC_KEY = "jackassActiveTopicId";
 
-// "New" and "Restore last" each act on the current topic only, so the
-// "last" slot is kept separately per topic (0-4, including "Make your
-// own") rather than in one shared OLD_KEY — otherwise starting a New
-// game on Food would overwrite the last Living Creatures game.
+// Each topic (0-4, including "Make your own") gets its own separate
+// slot for both its ongoing taught state and its "last" (pre-New)
+// state — otherwise switching topics would discard whatever was
+// being taught, and New/Restore Last on one topic could bleed into
+// another.
 function oldKeyFor(topicId) { return OLD_KEY + "_" + topicId; }
+function currentKeyFor(topicId) { return CURRENT_KEY + "_" + topicId; }
 
 function loadJSON(key) {
   try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; }
 }
 function saveJSON(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
 
-let game = loadJSON(CURRENT_KEY) || defaultTopicData(1);
+// The untaught starting point for a topic: the built-in default data
+// for topics 0-3, or the stored custom-category skeleton for topic 4
+// (null if none has been built yet).
+function baselineFor(topicId) {
+  if (topicId === 4) {
+    const own = loadJSON(OWNCAT_KEY);
+    return own ? JSON.parse(JSON.stringify(own)) : null;
+  }
+  return defaultTopicData(topicId);
+}
 
-function writeData() { saveJSON(CURRENT_KEY, game); }
+const initialTopicId = Number(localStorage.getItem(ACTIVE_TOPIC_KEY)) || 1;
+let game = loadJSON(currentKeyFor(initialTopicId)) || baselineFor(initialTopicId) || defaultTopicData(1);
+
+function writeData() {
+  const id = topicIdFor(game.topic);
+  saveJSON(currentKeyFor(id), game);
+  localStorage.setItem(ACTIVE_TOPIC_KEY, String(id));
+}
 
 
 // ==================================================================
@@ -835,10 +854,14 @@ function topicIdFor(topicName) {
 topicPicker.addEventListener("change", async () => {
   const id = Number(topicPicker.value);
   if (id === 0) await ensurePeopleData();
-  if (id === 4) {
-    const own = loadJSON(OWNCAT_KEY);
-    if (own) {
-      game = own;
+
+  const saved = loadJSON(currentKeyFor(id));
+  if (saved) {
+    game = saved;
+  } else if (id === 4) {
+    const baseline = baselineFor(4);
+    if (baseline) {
+      game = baseline;
     } else {
       const built = buildOwnCategory();
       if (!built) { refreshLaunch(); return; }
@@ -846,7 +869,7 @@ topicPicker.addEventListener("change", async () => {
       saveJSON(OWNCAT_KEY, game);
     }
   } else {
-    game = defaultTopicData(id);
+    game = baselineFor(id);
   }
   writeData();
   refreshLaunch();
@@ -854,14 +877,9 @@ topicPicker.addEventListener("change", async () => {
 
 newTopicBtn.addEventListener("click", async () => {
   const id = topicIdFor(game.topic);
-  saveJSON(oldKeyFor(id), game);
+  saveJSON(oldKeyFor(id), game); // this topic's own "last" slot only
   if (id === 0) await ensurePeopleData();
-  if (id === 4) {
-    const own = loadJSON(OWNCAT_KEY);
-    game = own ? JSON.parse(JSON.stringify(own)) : defaultTopicData(1);
-  } else {
-    game = defaultTopicData(id);
-  }
+  game = baselineFor(id) || defaultTopicData(1);
   writeData();
   refreshLaunch();
 });
@@ -878,10 +896,11 @@ restoreBtn.addEventListener("click", () => {
 
 buildNewBtn.addEventListener("click", () => {
   // The wizard replaces whatever custom category is currently stored,
-  // so stash it in topic 4's "last" slot first — Restore Last still
-  // gets you back to it, the same safety net New gives other topics.
-  const existingOwn = loadJSON(OWNCAT_KEY);
-  if (existingOwn) saveJSON(oldKeyFor(4), existingOwn);
+  // so stash its taught-so-far state in topic 4's "last" slot first —
+  // Restore Last still gets you back to it, the same safety net New
+  // gives other topics.
+  const existingCurrent = loadJSON(currentKeyFor(4)) || loadJSON(OWNCAT_KEY);
+  if (existingCurrent) saveJSON(oldKeyFor(4), existingCurrent);
 
   const built = buildOwnCategory();
   if (!built) return; // user cancelled the wizard partway through
@@ -1222,6 +1241,19 @@ function startWriting() {
   animalSelect.innerHTML = "";
   const placeholder = game.countable ? "Choose a " : "Choose a kind of ";
   essayBox.textContent = placeholder + game.super1 + " from the list and you will see a paragraph about it here.";
+
+  // A plain <select> auto-selects its first real <option> without
+  // firing "change" — so clicking that same first item again did
+  // nothing (its value hadn't actually changed). A disabled
+  // placeholder, selected by default instead, means any real item
+  // the user picks — including what would otherwise be the first —
+  // is a genuine change and fires normally.
+  const placeholderOpt = document.createElement("option");
+  placeholderOpt.value = "";
+  placeholderOpt.textContent = "-- choose --";
+  placeholderOpt.disabled = true;
+  placeholderOpt.selected = true;
+  animalSelect.appendChild(placeholderOpt);
 
   Object.keys(game.pointer).forEach(key => {
     const idx = Number(key);
