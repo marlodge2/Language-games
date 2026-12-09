@@ -1,0 +1,14 @@
+{
+  "questions": {
+    "livingMen": "il joue au football",
+    "deadMen": "il a écrit des pièces",
+    "livingWomen": "elle dirige un parti politique",
+    "deadWomen": "elle aimait les gâteaux"
+  },
+  "people": {
+    "livingMen": { "yes": "Zinédine Zidane", "no": "le président Macron" },
+    "deadMen": { "yes": "Molière", "no": "Louis XIV" },
+    "livingWomen": { "yes": "Marine Le Pen", "no": "Juliette Binoche" },
+    "deadWomen": { "yes": "Marie-Antoinette", "no": "Édith Piaf" }
+  }
+}
