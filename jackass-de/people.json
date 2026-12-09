@@ -1,0 +1,14 @@
+{
+  "questions": {
+    "livingMen": "er spielt Fußball",
+    "deadMen": "er war berühmt für Theaterstücke",
+    "livingWomen": "sie singt gut",
+    "deadWomen": "sie malte gern"
+  },
+  "people": {
+    "livingMen": { "yes": "Toni Kroos", "no": "Boris Becker" },
+    "deadMen": { "yes": "Friedrich Schiller", "no": "Johann Sebastian Bach" },
+    "livingWomen": { "yes": "Nena", "no": "Angela Merkel" },
+    "deadWomen": { "yes": "Paula Modersohn-Becker", "no": "Clara Schumann" }
+  }
+}
