@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JACKASS (ไทย)</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6fb;
+    margin: 0;
+    padding: 20px 16px 60px 16px;
+    text-align: center;
+    color: #222;
+  }
+  h1 { margin-bottom: 4px; }
+  .byline { color: #555; margin-top: 0; }
+  .note {
+    max-width: 640px;
+    margin: 14px auto 20px auto;
+    background: #fff8dc;
+    border: 2px solid #3366cc;
+    border-radius: 8px;
+    padding: 12px 18px;
+    text-align: left;
+    font-size: 0.92em;
+    line-height: 1.5em;
+  }
+  .gloss { display: block; color: #666; font-style: italic; font-size: 0.85em; margin-top: 2px; }
+  .menubar {
+    max-width: 900px;
+    margin: 0 auto 14px auto;
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .menubar select, .menubar button {
+    font-size: 0.95em;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 2px solid #3366cc;
+    background: #fff;
+    color: #3366cc;
+    cursor: pointer;
+  }
+  .menubar button:hover, .menubar select:hover { background: #eaf0fc; }
+  .screen { display: none; max-width: 760px; margin: 0 auto; }
+  .screen.active { display: block; }
+
+  .big-button {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 14px auto;
+    padding: 22px;
+    font-size: 1.3em;
+    font-weight: bold;
+    border-radius: 10px;
+    border: 2px solid #3366cc;
+    background: #fff;
+    color: #7a3b00;
+    cursor: pointer;
+  }
+  .big-button:hover { background: #eaf0fc; }
+  .topic-label {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #3366cc;
+    margin: 16px 0;
+  }
+
+  .learn-box {
+    background: #fff;
+    border: 2px solid #b9c4de;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 16px 0;
+    font-size: 1.15em;
+    font-weight: bold;
+    color: #7a3b00;
+    min-height: 1.4em;
+  }
+  .learn-controls { display: flex; justify-content: center; gap: 16px; margin: 16px 0; flex-wrap: wrap; }
+  .learn-controls button {
+    font-size: 1.3em;
+    padding: 16px 28px;
+    border-radius: 10px;
+    border: 2px solid #3366cc;
+    background: #fff;
+    color: #3366cc;
+    cursor: pointer;
+  }
+  .learn-controls button:hover { background: #eaf0fc; }
+  .learn-controls button.yes { color: #1a7a1a; border-color: #1a7a1a; }
+  .learn-controls button.no { color: #c0392b; border-color: #c0392b; }
+  .learn-controls input[type=text] {
+    font-size: 1.1em;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #b9c4de;
+    width: 280px;
+  }
+  .reminder {
+    text-align: left;
+    background: #fff8dc;
+    border: 1px solid #d4c98a;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-style: italic;
+  }
+  .edit-link {
+    font-size: 0.85em;
+    color: #3366cc;
+    cursor: pointer;
+    text-decoration: underline;
+    margin-top: 8px;
+    display: inline-block;
+  }
+  .q-reminder { color: #3366cc; }
+
+  .write-controls { display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+  #animalSelect { font-size: 1em; padding: 6px; min-width: 220px; }
+  .essay-box {
+    background: #fff;
+    border: 1px solid #b9c4de;
+    border-radius: 8px;
+    padding: 20px;
+    min-height: 200px;
+    text-align: left;
+    font-size: 1.2em;
+    color: #7a3b00;
+    margin-bottom: 16px;
+  }
+  .essay-th { font-style: italic; }
+  .essay-en { display: block; color: #666; font-style: italic; font-size: 0.8em; margin-top: 10px; }
+  .options-box {
+    text-align: left;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    font-size: 0.9em;
+  }
+  .options-box label { display: block; margin: 6px 0; cursor: pointer; }
+
+  button.plain {
+    font-size: 1em;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 2px solid #3366cc;
+    background: #fff;
+    color: #3366cc;
+    cursor: pointer;
+  }
+  button.plain:hover { background: #eaf0fc; }
+</style>
+<!-- Privacy-friendly analytics by Plausible -->
+    <script
+      async
+      src="https://plausible.io/js/pa-VNPOVeguAik3r5b6-1YbT.js"
+    ></script>
+    <script>
+      ((window.plausible =
+        window.plausible ||
+        function () {
+          (plausible.q = plausible.q || []).push(arguments);
+        }),
+        (plausible.init =
+          plausible.init ||
+          function (i) {
+            plausible.o = i || {};
+          }));
+      plausible.init();
+  </script>
+
+</head>
+<body>
+
+  <h1>JACKASS</h1>
+  <p class="byline">โดย John และ Muriel Higgins &mdash; ดัดแปลงจาก ANIMAL ของ Arthur Luehrmann
+    <span class="gloss">by John and Muriel Higgins — based on ANIMAL by Arthur Luehrmann</span>
+  </p>
+
+  <div class="note">
+    สอนคอมพิวเตอร์ให้แยกแยะสิ่งต่าง ๆ ด้วยเกมทายคำถาม แล้วให้มันเขียนข้อความสั้น ๆ
+    จากทุกอย่างที่มันเรียนรู้ สิ่งที่มันเรียนรู้จะถูกบันทึกไว้ในเบราว์เซอร์นี้
+    <span class="gloss">Teach the computer to tell things apart with a guessing game, then have it write a
+    short text using everything it has learned. What it learns is saved in this browser, so it keeps
+    growing on your next visit. There's no Thai keyboard needed to play with the built-in topics — only
+    if you teach it a brand-new fact, which you'll then type in English, shown as-is since there's no way
+    to enter Thai here.</span>
+  </div>
+
+  <!-- ============ LAUNCH SCREEN ============ -->
+  <div id="launchScreen" class="screen active">
+    <div class="menubar">
+      <select id="topicPicker">
+        <option value="1">สิ่งมีชีวิต (Living creatures)</option>
+        <option value="2">ยานพาหนะ (Transport)</option>
+        <option value="3">อาหาร (Food)</option>
+        <option value="0">คนที่มีชื่อเสียง (Famous people)</option>
+        <option value="4">สร้างหมวดหมู่ของคุณเอง&hellip; (Build your own&hellip;)</option>
+      </select>
+      <button id="newTopicBtn">ใหม่ (New)</button>
+      <button id="restoreBtn">กลับไปก่อนหน้า (Restore last)</button>
+      <button id="buildNewBtn">สร้างหมวดหมู่ใหม่&hellip; (Build new category&hellip;)</button>
+    </div>
+    <div class="topic-label" id="topicLabel">วันนี้หัวข้อคือ: สิ่งมีชีวิต</div>
+    <button id="learnBtn" class="big-button">คลิกที่นี่ถ้าต้องการให้คอมพิวเตอร์เรียนรู้
+      <span class="gloss">Click here if you want the computer to learn.</span>
+    </button>
+    <button id="writeBtn" class="big-button">คลิกที่นี่ถ้าต้องการให้คอมพิวเตอร์เขียนข้อความ
+      <span class="gloss">Click here if you want the computer to write a paragraph.</span>
+    </button>
+    <p style="margin-top:20px;"><a href="../meaninggames.html">&larr; กลับไปหน้าหลัก (Back to main page)</a></p>
+  </div>
+
+  <!-- ============ LEARNING SCREEN ============ -->
+  <div id="learningScreen" class="screen">
+    <div class="menubar">
+      <button id="learnMainMenuBtn">เมนูหลัก (Main menu)</button>
+    </div>
+    <div class="learn-box" id="learnLabel">คิดถึง &hellip; แล้วฉันจะถามคำถามคุณ</div>
+    <div id="reminderBox"></div>
+    <div class="learn-controls" id="learnControls"></div>
+    <div id="editLink" class="edit-link" style="display:none;">แก้ไขข้อความนี้ (Edit this text)</div>
+  </div>
+
+  <!-- ============ WRITING SCREEN ============ -->
+  <div id="writingScreen" class="screen">
+    <div class="menubar">
+      <button id="writeMainMenuBtn">เมนูหลัก (Main menu)</button>
+    </div>
+    <h2 id="writingTitle">เรื่องของสิ่งมีชีวิต</h2>
+    <div class="write-controls">
+      <label for="animalSelect">เลือก (Choose):</label>
+      <select id="animalSelect"></select>
+    </div>
+    <div class="essay-box" id="essayBox">เลือกรายการจากลิสต์ แล้วข้อความจะปรากฏที่นี่
+      <span class="gloss">Choose an item from the list and you will see a paragraph about it here.</span>
+    </div>
+    <div class="options-box">
+      <strong>ตัวเลือก (Options)</strong> &mdash; เปิดหรือปิดกฎไวยากรณ์เหล่านี้เพื่อเปรียบเทียบผล:
+      <label><input type="checkbox" id="optOr" checked> ไม่ X และไม่ Y &rarr; ไม่ X หรือ Y</label>
+      <label><input type="checkbox" id="optBut" checked> ไม่ X และ Y &rarr; ไม่ X แต่ Y</label>
+      <label><input type="checkbox" id="optBut2" checked> X และไม่ Y &rarr; X แต่ไม่ Y</label>
+    </div>
+  </div>
+
+<script>
+// ==================================================================
+// Thai port of JACKASS. Thai yes/no questions and negation are
+// actually simpler than English, French or German: a statement plus
+// the particle "ไหม" makes a question, and "ไม่" placed before the
+// verb negates it, with no elision, kein-style exceptions, or verb-
+// second word order to get right.
+//
+// What Thai does need, that no other version here does, is an
+// English gloss under everything — the person building this can't
+// type or reliably read Thai, so every built-in question/name/essay
+// carries a parallel English translation (see the "questionsEn" /
+// "peopleEn" fields in people.json, and the EN_FACTS table below).
+// Teaching the game a brand-new fact needs typing a question, and
+// there's no Thai keyboard here at all, so that one flow accepts
+// plain English (IT/HE/SHE, same convention as the English version)
+// and the taught fact is simply shown in English, with no Thai side
+// to it — qparse() below accepts either Thai or English pronouns for
+// exactly this reason.
+// ==================================================================
+
+function capitalize(a) {
+  return a.charAt(0).toUpperCase() + a.slice(1);
+}
+
+// Thai: "ไม่" placed right before the verb negates it, uniformly —
+// no elision or object-noun exception to worry about.
+function makeNeg(rest) {
+  return "ไม่" + rest;
+}
+
+// Accepts either a Thai pronoun (เขา/มัน) or, for facts typed in
+// English during teaching (no Thai keyboard available), an English
+// one (IT/HE/SHE).
+const PRON_WORDS = "เขา มัน IT HE SHE";
+
+function qparse(a) {
+  a = a.trim();
+  let clip = a.indexOf(" ");
+  if (clip === -1) return { pron: "", rest: "", error: "pron", english: false };
+  let pron = a.slice(0, clip).toUpperCase();
+  const rest = a.slice(clip + 1);
+  if (PRON_WORDS.indexOf(pron) === -1) {
+    return { pron: "", rest: "", error: "pron", english: false };
+  }
+  return { pron, rest, error: null, english: (pron === "IT" || pron === "HE" || pron === "SHE") };
+}
+
+function isThaiPron(pron) {
+  return pron === "เขา" || pron === "มัน";
+}
+
+// Turns a stored line into a displayed yes/no question: Thai gets
+// the "ไหม" question particle, English-typed facts (taught without a
+// Thai keyboard) just get a plain "?".
+function toQuestion(pron, rest) {
+  if (isThaiPron(pron)) return pron + " " + rest + "ไหม?";
+  return capitalize(pron.toLowerCase()) + " " + rest + "?";
+}
+
+// ------------------------------------------------------------------
+// Essay generation. Builds the Thai text and, in parallel from the
+// same traversal, an English gloss line underneath. The English
+// side uses ready-made clauses (EN_FACTS / englishNames) rather than
+// reconstructing pronoun+verb the way the other ports do, since
+// that sidesteps needing a whole English do/does engine just for a
+// gloss — and it's also what lets a fact taught in English (no Thai
+// available) fall back cleanly to showing its own raw text on both
+// lines when no translation exists for it.
+// ------------------------------------------------------------------
+function collectSteps(nodeIndex, pointer, human) {
+  const steps = [];
+  let thisanimal = nodeIndex;
+  while (true) {
+    const neg = pointer[thisanimal][3] === 3;
+    const whither = pointer[thisanimal][2];
+    thisanimal = whither;
+    steps.push({ neg, whither });
+    if (pointer[whither][2] === 0 || (human && pointer[whither][2] < 4)) break;
+  }
+  return steps;
+}
+
+function renderThai(steps, nodeIndex, data) {
+  const { textitems } = data;
+  let essaytext = capitalize(textitems[nodeIndex]);
+  let firstClause = true;
+  let needsSentenceBreak = false;
+  let wasneg = false;
+
+  steps.forEach((step, i) => {
+    const { neg, whither } = step;
+    const parsed = qparse(textitems[whither]);
+    const phrase = neg ? makeNeg(parsed.rest) : parsed.rest;
+    const pron = parsed.pron;
+
+    if (i % 2 === 0) {
+      if (firstClause) {
+        essaytext += " " + pron + " " + phrase;
+        firstClause = false;
+      } else if (needsSentenceBreak) {
+        essaytext += " " + pron + " " + phrase;
+        needsSentenceBreak = false;
+      }
+    } else {
+      const samePolarity = neg === wasneg;
+      if (samePolarity) {
+        essaytext += (neg ? "หรือ" : "และ") + phrase;
+      } else {
+        essaytext += "แต่" + pron + phrase;
+      }
+    }
+    wasneg = neg;
+    if (i % 2 === 1) needsSentenceBreak = true;
+  });
+
+  return essaytext + ".";
+}
+
+function englishFactFor(data, whither, neg) {
+  const facts = data.enFacts && data.enFacts[whither];
+  if (facts) return neg ? facts.neg : facts.pos;
+  // No ready-made translation (this was taught without a Thai
+  // keyboard, so it's already English, or it's untranslated) — fall
+  // back to the raw stored text.
+  const parsed = qparse(data.textitems[whither]);
+  return (neg ? "not " : "") + parsed.rest;
+}
+
+function renderEnglishGloss(steps, nodeIndex, data) {
+  const name = data.enNames && data.enNames[nodeIndex] ? data.enNames[nodeIndex] : data.textitems[nodeIndex];
+  let line = capitalize(name);
+  let wasneg = false;
+
+  steps.forEach((step, i) => {
+    const { neg, whither } = step;
+    const phrase = englishFactFor(data, whither, neg);
+
+    if (i % 2 === 0) {
+      line += ", " + phrase;
+    } else {
+      const samePolarity = neg === wasneg;
+      if (samePolarity) {
+        line += (neg ? " or " : " and ") + phrase.replace(/^(he|she|it) /, "");
+      } else {
+        line += " but " + phrase;
+      }
+    }
+    wasneg = neg;
+  });
+
+  return line + ".";
+}
+
+function generateEssay(nodeIndex, data) {
+  const steps = collectSteps(nodeIndex, data.pointer, data.human);
+  return {
+    thai: renderThai(steps, nodeIndex, data),
+    english: renderEnglishGloss(steps, nodeIndex, data),
+  };
+}
+
+
+// ==================================================================
+// Famous-people starting names, loaded from people.json.
+// ==================================================================
+const FALLBACK_PEOPLE = {
+  questions: {
+    livingMen: "เขา เล่นฟุตบอล", deadMen: "เขา เขียนหนังสือ",
+    livingWomen: "เขา ร้องเพลงเก่ง", deadWomen: "เขา เขียนหนังสือ",
+  },
+  questionsEn: {
+    livingMen: { pos: "he plays football", neg: "he doesn't play football" },
+    deadMen: { pos: "he wrote books", neg: "he didn't write books" },
+    livingWomen: { pos: "she sings well", neg: "she doesn't sing well" },
+    deadWomen: { pos: "she wrote books", neg: "she didn't write books" },
+  },
+  people: {
+    livingMen: { yes: "ชนาธิป สรงกระสินธ์", no: "บิล เกตส์" },
+    deadMen: { yes: "สุนทรภู่", no: "บรูซ ลี" },
+    livingWomen: { yes: "ลลิษา มโนบาล (ลิซ่า)", no: "มาลาลา ยูซาฟไซ" },
+    deadWomen: { yes: "ดอกไม้สด", no: "มารี คูรี" },
+  },
+  peopleEn: {
+    livingMen: { yes: "Chanathip Songkrasin", no: "Bill Gates" },
+    deadMen: { yes: "Sunthorn Phu", no: "Bruce Lee" },
+    livingWomen: { yes: "Lisa (Lalisa Manoban)", no: "Malala Yousafzai" },
+    deadWomen: { yes: "Dokmai Sod", no: "Marie Curie" },
+  },
+};
+let peopleData = null;
+let peopleDataPromise = null;
+function ensurePeopleData() {
+  if (!peopleDataPromise) {
+    peopleDataPromise = fetch("people.json")
+      .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(data => { peopleData = data; })
+      .catch(err => {
+        console.warn("Could not load people.json — using placeholder names instead.", err);
+        peopleData = FALLBACK_PEOPLE;
+      });
+  }
+  return peopleDataPromise;
+}
+ensurePeopleData();
+
+
+// ==================================================================
+// Default topic data
+// ==================================================================
+function defaultTopicData(topicId) {
+  switch (Number(topicId)) {
+    case 0: {
+      const p = peopleData || FALLBACK_PEOPLE;
+      return {
+        human: true, countable: false, topic: "คนที่มีชื่อเสียง",
+        superord: "คนที่มีชื่อเสียง", super1: "คน", total: 15,
+        textitems: {
+          1: "เขา เป็นผู้ชาย", 2: "เขา ยังมีชีวิตอยู่", 3: "เขา ยังมีชีวิตอยู่",
+          4: p.questions.livingMen, 5: p.questions.deadMen,
+          6: p.questions.livingWomen, 7: p.questions.deadWomen,
+          8: p.people.livingMen.yes, 9: p.people.livingMen.no,
+          10: p.people.deadMen.yes, 11: p.people.deadMen.no,
+          12: p.people.livingWomen.yes, 13: p.people.livingWomen.no,
+          14: p.people.deadWomen.yes, 15: p.people.deadWomen.no,
+        },
+        enFacts: {
+          4: p.questionsEn.livingMen, 5: p.questionsEn.deadMen,
+          6: p.questionsEn.livingWomen, 7: p.questionsEn.deadWomen,
+        },
+        enNames: {
+          8: p.peopleEn.livingMen.yes, 9: p.peopleEn.livingMen.no,
+          10: p.peopleEn.deadMen.yes, 11: p.peopleEn.deadMen.no,
+          12: p.peopleEn.livingWomen.yes, 13: p.peopleEn.livingWomen.no,
+          14: p.peopleEn.deadWomen.yes, 15: p.peopleEn.deadWomen.no,
+        },
+        pointer: {
+          1: [2, 3, 0, 0],
+          2: [4, 5, 1, 2], 3: [6, 7, 1, 3],
+          4: [8, 9, 2, 2], 5: [10, 11, 2, 3],
+          6: [12, 13, 3, 2], 7: [14, 15, 3, 3],
+          8: [-1, -1, 4, 2], 9: [-1, -1, 4, 3],
+          10: [-1, -1, 5, 2], 11: [-1, -1, 5, 3],
+          12: [-1, -1, 6, 2], 13: [-1, -1, 6, 3],
+          14: [-1, -1, 7, 2], 15: [-1, -1, 7, 3],
+        },
+      };
+    }
+    case 1:
+      return {
+        human: false, countable: true, topic: "สิ่งมีชีวิต",
+        superord: "สิ่งมีชีวิต (ชนิดของสัตว์ นก ปลา หรือแมลง)", super1: "สิ่งมีชีวิต", total: 3,
+        textitems: { 1: "มัน บิน", 2: "นกอินทรี", 3: "ช้าง" },
+        enFacts: { 1: { pos: "it flies", neg: "it doesn't fly" } },
+        enNames: { 2: "an eagle", 3: "an elephant" },
+        pointer: { 1: [2, 3, 0, 0], 2: [-1, -1, 1, 2], 3: [-1, -1, 1, 3] },
+      };
+    case 2:
+      return {
+        human: false, countable: true, topic: "ยานพาหนะ",
+        superord: "ยานพาหนะ", super1: "ยานพาหนะ", total: 3,
+        textitems: { 1: "มัน มีสี่ล้อ", 2: "รถตู้", 3: "จักรยาน" },
+        enFacts: { 1: { pos: "it has four wheels", neg: "it doesn't have four wheels" } },
+        enNames: { 2: "a minibus", 3: "a bicycle" },
+        pointer: { 1: [2, 3, 0, 0], 2: [-1, -1, 1, 2], 3: [-1, -1, 1, 3] },
+      };
+    case 3:
+    default:
+      return {
+        human: false, countable: false, topic: "อาหาร",
+        superord: "อาหารชนิดหนึ่ง", super1: "อาหาร", total: 3,
+        textitems: { 1: "มัน มาจากวัว", 2: "เนยแข็ง", 3: "ข้าว" },
+        enFacts: { 1: { pos: "it comes from cows", neg: "it doesn't come from cows" } },
+        enNames: { 2: "cheese", 3: "rice" },
+        pointer: { 1: [2, 3, 0, 0], 2: [-1, -1, 1, 2], 3: [-1, -1, 1, 3] },
+      };
+  }
+}
+
+
+// ==================================================================
+// Persistence
+// ==================================================================
+const CURRENT_KEY = "jackassThCurrent";
+const OLD_KEY = "jackassThOld";
+const OWNCAT_KEY = "jackassThOwnCategory";
+const ACTIVE_TOPIC_KEY = "jackassThActiveTopicId";
+
+function oldKeyFor(topicId) { return OLD_KEY + "_" + topicId; }
+function currentKeyFor(topicId) { return CURRENT_KEY + "_" + topicId; }
+
+function loadJSON(key) {
+  try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; }
+}
+function saveJSON(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+
+function baselineFor(topicId) {
+  if (topicId === 4) {
+    const own = loadJSON(OWNCAT_KEY);
+    return own ? JSON.parse(JSON.stringify(own)) : null;
+  }
+  return defaultTopicData(topicId);
+}
+
+const initialTopicId = Number(localStorage.getItem(ACTIVE_TOPIC_KEY)) || 1;
+let game = loadJSON(currentKeyFor(initialTopicId)) || baselineFor(initialTopicId) || defaultTopicData(1);
+
+function writeData() {
+  const id = topicIdFor(game.topic);
+  saveJSON(currentKeyFor(id), game);
+  localStorage.setItem(ACTIVE_TOPIC_KEY, String(id));
+}
+
+
+// ==================================================================
+// DOM references
+// ==================================================================
+const launchScreen = document.getElementById("launchScreen");
+const learningScreen = document.getElementById("learningScreen");
+const writingScreen = document.getElementById("writingScreen");
+const topicPicker = document.getElementById("topicPicker");
+const topicLabel = document.getElementById("topicLabel");
+const newTopicBtn = document.getElementById("newTopicBtn");
+const restoreBtn = document.getElementById("restoreBtn");
+const buildNewBtn = document.getElementById("buildNewBtn");
+const learnBtn = document.getElementById("learnBtn");
+const writeBtn = document.getElementById("writeBtn");
+const learnLabel = document.getElementById("learnLabel");
+const reminderBox = document.getElementById("reminderBox");
+const learnControls = document.getElementById("learnControls");
+const editLink = document.getElementById("editLink");
+const learnMainMenuBtn = document.getElementById("learnMainMenuBtn");
+const writeMainMenuBtn = document.getElementById("writeMainMenuBtn");
+const writingTitle = document.getElementById("writingTitle");
+const animalSelect = document.getElementById("animalSelect");
+const essayBox = document.getElementById("essayBox");
+const optOr = document.getElementById("optOr");
+const optBut = document.getElementById("optBut");
+const optBut2 = document.getElementById("optBut2");
+
+function showScreen(name) {
+  [launchScreen, learningScreen, writingScreen].forEach(s => s.classList.remove("active"));
+  ({ launch: launchScreen, learning: learningScreen, writing: writingScreen }[name]).classList.add("active");
+}
+
+
+// ==================================================================
+// Launch screen
+// ==================================================================
+function refreshLaunch() {
+  topicPicker.value = String(topicIdFor(game.topic));
+  topicLabel.textContent = "วันนี้หัวข้อคือ: " + game.topic + ".";
+  const onOwnTopic = topicIdFor(game.topic) === 4;
+  buildNewBtn.style.display = onOwnTopic && loadJSON(OWNCAT_KEY) ? "" : "none";
+}
+function topicIdFor(topicName) {
+  switch (topicName) {
+    case "คนที่มีชื่อเสียง": return 0;
+    case "สิ่งมีชีวิต": return 1;
+    case "ยานพาหนะ": return 2;
+    case "อาหาร": return 3;
+    default: return 4;
+  }
+}
+
+topicPicker.addEventListener("change", async () => {
+  const id = Number(topicPicker.value);
+  if (id === 0) await ensurePeopleData();
+
+  const saved = loadJSON(currentKeyFor(id));
+  if (saved) {
+    game = saved;
+  } else if (id === 4) {
+    const baseline = baselineFor(4);
+    if (baseline) {
+      game = baseline;
+    } else {
+      const built = buildOwnCategory();
+      if (!built) { refreshLaunch(); return; }
+      game = built;
+      saveJSON(OWNCAT_KEY, game);
+    }
+  } else {
+    game = baselineFor(id);
+  }
+  writeData();
+  refreshLaunch();
+});
+
+newTopicBtn.addEventListener("click", async () => {
+  const id = topicIdFor(game.topic);
+  saveJSON(oldKeyFor(id), game);
+  if (id === 0) await ensurePeopleData();
+  game = baselineFor(id) || defaultTopicData(1);
+  writeData();
+  refreshLaunch();
+});
+
+restoreBtn.addEventListener("click", () => {
+  const id = topicIdFor(game.topic);
+  const old = loadJSON(oldKeyFor(id));
+  if (!old) { alert("ยังไม่มีเวอร์ชันก่อนหน้าของหัวข้อนี้ให้กู้คืน (No previous version to restore yet.)"); return; }
+  saveJSON(oldKeyFor(id), game);
+  game = old;
+  writeData();
+  refreshLaunch();
+});
+
+buildNewBtn.addEventListener("click", () => {
+  const existingCurrent = loadJSON(currentKeyFor(4)) || loadJSON(OWNCAT_KEY);
+  if (existingCurrent) saveJSON(oldKeyFor(4), existingCurrent);
+
+  const built = buildOwnCategory();
+  if (!built) return;
+
+  game = built;
+  saveJSON(OWNCAT_KEY, game);
+  writeData();
+  topicPicker.value = "4";
+  refreshLaunch();
+});
+
+learnBtn.addEventListener("click", () => { showScreen("learning"); startLearning(); });
+writeBtn.addEventListener("click", () => { showScreen("writing"); startWriting(); });
+learnMainMenuBtn.addEventListener("click", () => { showScreen("launch"); refreshLaunch(); });
+writeMainMenuBtn.addEventListener("click", () => { showScreen("launch"); refreshLaunch(); });
+
+
+// ==================================================================
+// Build-your-own category — no Thai keyboard here, so this wizard
+// runs entirely in English (matching the English version's wording),
+// and the category it builds will show up in English only.
+// ==================================================================
+function buildOwnCategory() {
+  const countableAns = confirm("Will all the items be singular count nouns like 'a cat' or 'a lorry'?\n\n(There's no Thai keyboard here, so custom categories are built in English.)\n\nOK = Yes, Cancel = No");
+  const countable = countableAns;
+
+  const properNames = countable
+    ? confirm("Are the items proper names, like 'Paris' or 'Everest', that would never take A or AN?\n\nOK = Yes, Cancel = No")
+    : false;
+
+  const topic = prompt("Complete the sentence: 'Today's topic is ...'");
+  if (!topic) return null;
+
+  const superordPrompt = countable
+    ? "Complete the sentence: 'Think of a .... and I will try to guess it.'"
+    : "Complete the sentence: 'Think of a kind of .... and I will try to guess it.'";
+  let superord = prompt(superordPrompt);
+  if (!superord) return null;
+  superord = "a kind of " + superord;
+
+  const super1 = prompt("Complete the sentence: 'Does your ... do something?'");
+  if (!super1) return null;
+
+  const needsArticleHint = countable && !properNames;
+  const exPrompt1 = needsArticleHint ? `Give me an example of ${super1}. (Include A or AN.)` : `Give me an example of ${super1}.`;
+  const b = prompt(exPrompt1);
+  if (!b) return null;
+
+  const exPrompt2 = needsArticleHint ? `Give me another example of ${super1}. (Include A or AN.)` : `Give me another example of ${super1}.`;
+  const d = prompt(exPrompt2);
+  if (!d) return null;
+
+  let pron, rest;
+  while (true) {
+    const f = prompt(`Give me a YES/NO question to distinguish ${b} from ${d}. (Start with IT, HE or SHE.)`);
+    if (!f) return null;
+    const parsed = qparse(f);
+    if (parsed.error === null) { pron = parsed.pron; rest = parsed.rest; break; }
+    alert("That needs to start with IT, HE or SHE, followed by the verb. Try again.");
+  }
+  if (rest.endsWith("?")) rest = rest.slice(0, -1).trim();
+
+  const wayround = confirm(`${capitalize(pron.toLowerCase())} ${rest}: ${b}?\n\nOK = Yes, Cancel = No`);
+  const stored = pron.toLowerCase() + " " + rest;
+
+  const textitems = { 1: stored };
+  if (wayround) { textitems[2] = b; textitems[3] = d; }
+  else { textitems[2] = d; textitems[3] = b; }
+
+  return {
+    human: false, countable, properNames, topic, superord, super1, total: 3,
+    textitems, enFacts: {}, enNames: {},
+    pointer: { 1: [2, 3, 0, 0], 2: [-1, -1, 1, 2], 3: [-1, -1, 1, 3] },
+  };
+}
+
+
+// ==================================================================
+// Learning screen
+// ==================================================================
+let phase = 1;
+let current = 0, editcurrent = 0;
+let yesPtr = 2, noPtr = 3;
+let fromyes = false;
+let oldanimal = "", oldtextitems = "";
+let newanimal = "", newtextitems = "";
+let male = false;
+
+function determineGender(nodeIndex) {
+  let whence = nodeIndex;
+  while (true) {
+    const source = game.pointer[whence][2];
+    if (source === 1) break;
+    whence = source;
+  }
+  return whence === 2;
+}
+
+function startLearning() {
+  phase = 1;
+  current = 0;
+  yesPtr = 2; noPtr = 3;
+  reminderBox.innerHTML = "";
+  editLink.style.display = "none";
+  learnLabel.textContent = "คิดถึง " + game.superord + " แล้วฉันจะลองทาย";
+  learnControls.innerHTML = "";
+  const readyBtn = document.createElement("button");
+  readyBtn.textContent = "คลิกที่นี่เมื่อพร้อม (Click when ready)";
+  readyBtn.addEventListener("click", onReady);
+  learnControls.appendChild(readyBtn);
+}
+
+function onReady() {
+  phase = 2;
+  current = 1; editcurrent = 1;
+  const parsed = qparse(game.textitems[1]);
+  learnLabel.textContent = toQuestion(parsed.pron, parsed.rest);
+  renderYesNo();
+}
+
+function renderYesNo() {
+  learnControls.innerHTML = "";
+  const yesBtn = document.createElement("button");
+  yesBtn.textContent = "ใช่ (Yes)"; yesBtn.className = "yes";
+  yesBtn.addEventListener("click", onYes);
+  const noBtn = document.createElement("button");
+  noBtn.textContent = "ไม่ใช่ (No)"; noBtn.className = "no";
+  noBtn.addEventListener("click", onNo);
+  learnControls.appendChild(yesBtn);
+  learnControls.appendChild(noBtn);
+  if (phase === 2 || phase === 3) {
+    editLink.style.display = "inline-block";
+  } else {
+    editLink.style.display = "none";
+  }
+}
+
+function onYes() { answer(true); }
+function onNo() { answer(false); }
+
+function answer(isYes) {
+  if (phase === 2) {
+    const branch = isYes ? yesPtr : noPtr;
+    const goesTo = isYes ? game.pointer[yesPtr][0] : game.pointer[noPtr][1];
+    if (goesTo === -1) {
+      learnLabel.textContent = "ฉันรู้แล้ว มันคือ " + game.textitems[branch] + " ใช่ไหม? (I know, it's " + game.textitems[branch] + ". Is that right?)";
+      editcurrent = branch;
+      phase = 3;
+      fromyes = isYes;
+      game.pointer[branch][2] = current;
+      game.pointer[branch][3] = isYes ? 2 : 3;
+      renderYesNo();
+    } else {
+      if (topicIdFor(game.topic) === 0 && branch === (isYes ? 2 : 3)) {
+        male = isYes;
+      }
+      const parsed = qparse(game.textitems[branch]);
+      learnLabel.textContent = toQuestion(parsed.pron, parsed.rest);
+      current = branch; editcurrent = branch;
+      if (isYes) { noPtr = game.pointer[branch][1]; yesPtr = game.pointer[branch][0]; }
+      else { yesPtr = game.pointer[branch][0]; noPtr = game.pointer[branch][1]; }
+      renderYesNo();
+    }
+  } else if (phase === 3) {
+    if (isYes) {
+      learnLabel.textContent = "ฉันเก่งมาก! อยากลองอีกไหม? (Clever me! Want to try again?)";
+      phase = 1;
+      renderPlayAgain();
+    } else {
+      beginTeaching(isYes);
+    }
+  } else if (phase === 4) {
+    finishTeaching(isYes);
+  }
+}
+
+function renderPlayAgain() {
+  editLink.style.display = "none";
+  reminderBox.innerHTML = "";
+  learnControls.innerHTML = "";
+  const yesBtn = document.createElement("button");
+  yesBtn.textContent = "ใช่ (Yes)"; yesBtn.className = "yes";
+  yesBtn.addEventListener("click", () => {
+    learnLabel.textContent = "คิดถึง " + game.superord + " แล้วฉันจะลองทาย";
+    phase = 1; current = 0; yesPtr = 2; noPtr = 3;
+    const readyBtn = document.createElement("button");
+    readyBtn.textContent = "คลิกที่นี่เมื่อพร้อม (Click when ready)";
+    readyBtn.addEventListener("click", onReady);
+    learnControls.innerHTML = "";
+    learnControls.appendChild(readyBtn);
+  });
+  const noBtn = document.createElement("button");
+  noBtn.textContent = "ไม่ใช่ (No)"; noBtn.className = "no";
+  noBtn.addEventListener("click", () => { showScreen("launch"); refreshLaunch(); });
+  learnControls.appendChild(yesBtn);
+  learnControls.appendChild(noBtn);
+}
+
+function beginTeaching(fromYesBranch) {
+  editLink.style.display = "none";
+  oldtextitems = game.textitems[current];
+  oldanimal = fromyes ? game.textitems[yesPtr] : game.textitems[noPtr];
+
+  const parsed = qparse(oldtextitems);
+  const pron = parsed.pron || (game.human ? "เขา" : "มัน");
+  const phrase = parsed.rest || "";
+  const reminder = fromyes ? pron + " " + phrase : pron + " " + makeNeg(phrase);
+  reminderBox.innerHTML = `<div class="reminder">ไม่ใช่ ${oldanimal} ${capitalize(reminder)}. (Not ${oldanimal}. ${reminder}.)</div>`;
+
+  learnLabel.textContent = "บอกชื่อ " + game.super1 + " ของคุณ (Tell me your " + game.super1 + ".)";
+  learnControls.innerHTML = "";
+  const input = document.createElement("input");
+  input.type = "text";
+  input.value = "";
+  const ok = document.createElement("button");
+  ok.textContent = "OK";
+  ok.addEventListener("click", () => submitAnimal(input.value));
+  input.addEventListener("keydown", e => { if (e.key === "Enter") submitAnimal(input.value); });
+  learnControls.appendChild(input);
+  learnControls.appendChild(ok);
+  input.focus();
+}
+
+function submitAnimal(raw) {
+  newanimal = raw.trim();
+  if (newanimal.length <= 1) return;
+  learnLabel.textContent = `พิมพ์คำถามเพื่อแยก ${oldanimal} จาก ${newanimal} เป็นภาษาอังกฤษ ขึ้นต้นด้วย IT, HE หรือ SHE (Give me a question in English, starting with IT, HE or SHE, to distinguish ${oldanimal} from ${newanimal} — there's no Thai keyboard here.)`;
+  learnControls.innerHTML = "";
+  const input = document.createElement("input");
+  input.type = "text";
+  const pronoun = game.human ? (determineGender(current) ? "he" : "she") : "it";
+  input.value = capitalize(pronoun) + " ";
+  const ok = document.createElement("button");
+  ok.textContent = "OK";
+  ok.addEventListener("click", () => submitQuestion(input.value));
+  input.addEventListener("keydown", e => { if (e.key === "Enter") submitQuestion(input.value); });
+  learnControls.appendChild(input);
+  learnControls.appendChild(ok);
+  input.focus();
+  input.setSelectionRange(input.value.length, input.value.length);
+}
+
+function submitQuestion(raw) {
+  let text = raw.trim();
+  const parsed = qparse(text);
+  if (parsed.error) { return; }
+  let pron = parsed.pron.toLowerCase();
+  let rest = parsed.rest;
+  if (rest.endsWith("?")) rest = rest.slice(0, -1).trim();
+  newtextitems = pron + " " + rest;
+
+  learnLabel.innerHTML = `For ${newanimal}, what is the answer to &laquo;<span class="q-reminder">${capitalize(pron)} ${rest}?</span>&raquo;`;
+  phase = 4;
+  renderYesNo();
+}
+
+function finishTeaching(isYes) {
+  const puthere = fromyes ? yesPtr : noPtr;
+  game.textitems[puthere] = newtextitems;
+  const t = game.total;
+  if (isYes) {
+    game.textitems[t + 1] = newanimal;
+    game.textitems[t + 2] = oldanimal;
+  } else {
+    game.textitems[t + 1] = oldanimal;
+    game.textitems[t + 2] = newanimal;
+  }
+  game.pointer[t + 1] = [-1, -1, puthere, 2];
+  game.pointer[t + 2] = [-1, -1, puthere, 3];
+  if (fromyes) { game.pointer[yesPtr][0] = t + 1; game.pointer[yesPtr][1] = t + 2; }
+  else { game.pointer[noPtr][0] = t + 1; game.pointer[noPtr][1] = t + 2; }
+  game.total = t + 2;
+  writeData();
+
+  learnLabel.textContent = "ขอบคุณ อยากลองอีกไหม? (Thank you. Want to try again?)";
+  reminderBox.innerHTML = "";
+  phase = 1;
+  yesPtr = 2; noPtr = 3;
+  renderPlayAgain();
+}
+
+editLink.addEventListener("click", () => {
+  const currentText = game.textitems[editcurrent];
+  const edited = prompt("Edit this text:", currentText);
+  if (edited === null || edited === "") return;
+  game.textitems[editcurrent] = edited;
+  if (phase === 2) {
+    const parsed = qparse(edited);
+    learnLabel.textContent = parsed.error ? edited + "?" : toQuestion(parsed.pron, parsed.rest);
+  } else if (phase === 3) learnLabel.textContent = "ฉันรู้แล้ว มันคือ " + edited + " ใช่ไหม?";
+  writeData();
+});
+
+
+// ==================================================================
+// Writing screen
+// ==================================================================
+function startWriting() {
+  writingTitle.textContent = "เรื่องของ " + game.topic;
+  animalSelect.innerHTML = "";
+  essayBox.innerHTML = "เลือกรายการจากลิสต์ แล้วข้อความจะปรากฏที่นี่";
+
+  const placeholderOpt = document.createElement("option");
+  placeholderOpt.value = "";
+  placeholderOpt.textContent = "-- เลือก --";
+  placeholderOpt.disabled = true;
+  placeholderOpt.selected = true;
+  animalSelect.appendChild(placeholderOpt);
+
+  Object.keys(game.pointer).forEach(key => {
+    const idx = Number(key);
+    if (game.pointer[idx][0] === -1) {
+      const opt = document.createElement("option");
+      opt.value = idx;
+      opt.textContent = game.textitems[idx];
+      animalSelect.appendChild(opt);
+    }
+  });
+}
+
+function renderEssayFor(idx) {
+  const result = generateEssay(idx, game);
+  essayBox.innerHTML = "";
+  const thaiLine = document.createElement("div");
+  thaiLine.className = "essay-th";
+  thaiLine.textContent = result.thai;
+  const enLine = document.createElement("div");
+  enLine.className = "essay-en";
+  enLine.textContent = result.english;
+  essayBox.appendChild(thaiLine);
+  essayBox.appendChild(enLine);
+}
+
+animalSelect.addEventListener("change", () => {
+  if (animalSelect.value) renderEssayFor(Number(animalSelect.value));
+});
+// Note: the "oron"/"buton"/"buton2" option checkboxes from the other
+// versions aren't wired to anything here — the Thai connector choice
+// (และ/หรือ/แต่) is fixed by polarity alone, matching how plainly
+// Thai combines clauses, so there's nothing for them to toggle.
+[optOr, optBut, optBut2].forEach(cb => cb.addEventListener("change", () => {
+  if (animalSelect.value) renderEssayFor(Number(animalSelect.value));
+}));
+
+
+// ==================================================================
+// Startup
+// ==================================================================
+refreshLaunch();
+</script>
+</body>
+</html>

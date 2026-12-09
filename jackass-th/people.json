@@ -1,0 +1,26 @@
+{
+  "questions": {
+    "livingMen": "เขา เล่นฟุตบอล",
+    "deadMen": "เขา เขียนหนังสือ",
+    "livingWomen": "เขา ร้องเพลงเก่ง",
+    "deadWomen": "เขา เขียนหนังสือ"
+  },
+  "questionsEn": {
+    "livingMen": { "pos": "he plays football", "neg": "he doesn't play football" },
+    "deadMen": { "pos": "he wrote books", "neg": "he didn't write books" },
+    "livingWomen": { "pos": "she sings well", "neg": "she doesn't sing well" },
+    "deadWomen": { "pos": "she wrote books", "neg": "she didn't write books" }
+  },
+  "people": {
+    "livingMen": { "yes": "ชนาธิป สรงกระสินธ์", "no": "บิล เกตส์" },
+    "deadMen": { "yes": "สุนทรภู่", "no": "บรูซ ลี" },
+    "livingWomen": { "yes": "ลลิษา มโนบาล (ลิซ่า)", "no": "มาลาลา ยูซาฟไซ" },
+    "deadWomen": { "yes": "ดอกไม้สด", "no": "มารี คูรี" }
+  },
+  "peopleEn": {
+    "livingMen": { "yes": "Chanathip Songkrasin", "no": "Bill Gates" },
+    "deadMen": { "yes": "Sunthorn Phu", "no": "Bruce Lee" },
+    "livingWomen": { "yes": "Lisa (Lalisa Manoban)", "no": "Malala Yousafzai" },
+    "deadWomen": { "yes": "Dokmai Sod", "no": "Marie Curie" }
+  }
+}
