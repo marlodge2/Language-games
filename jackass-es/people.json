@@ -1,0 +1,14 @@
+{
+  "questions": {
+    "livingMen": "él juega al fútbol",
+    "deadMen": "él escribió novelas",
+    "livingWomen": "ella canta bien",
+    "deadWomen": "ella pintaba cuadros"
+  },
+  "people": {
+    "livingMen": { "yes": "Lionel Messi", "no": "el rey Felipe VI" },
+    "deadMen": { "yes": "Miguel de Cervantes", "no": "Pablo Picasso" },
+    "livingWomen": { "yes": "Shakira", "no": "Penélope Cruz" },
+    "deadWomen": { "yes": "Frida Kahlo", "no": "Eva Perón" }
+  }
+}
