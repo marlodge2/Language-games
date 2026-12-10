@@ -1,0 +1,425 @@
+TITLE: LANGUAGE LABORATORIES
+DIFFICULTY: 3
+
+INTRO:
+This is an extract from an academic
+book on the role of machinery in
+education.  The writer looks at three
+explanations for the failure of the
+language laboratory to improve language
+learning, and asks if computers will
+be affected by the same factors.
+
+
+Think about this question while you 
+read:
+
+
+What are the most important differences
+between language laboratories and
+computers?
+
+SLOW:
+The language laboratory
+used to be the great
+status symbol
+of the language teaching
+profession.
+Every school
+which could afford one had
+to have one
+or risk being thought
+behind the times.
+But the hoped-for results
+never came.
+Language laboratories were
+left unrepaired,
+sold off, or simply
+ignored.
+It is worth asking why.
+After all,
+the equipment is nothing
+more than a bank
+of tape recorders,
+arranged so
+that one can listen
+to recordings
+of native speakers
+or monitor one's own
+attempts to repeat
+or speak.
+Why has this useful device
+become associated
+with boredom
+and frustration rather
+than with excitement
+and success?
+There seem
+to be three main reasons.
+One is the burden
+of guilt imposed
+by the sheer cost
+of the equipment.
+When you have spent a very
+large amount
+of money, you want the
+equipment to be used
+purposefully and
+systematically rather
+than haphazardly
+or frivolously.
+This was why teachers
+tended to use banks
+of courseware
+which provided thirty
+minutes of drill work
+for each unit
+of the textbook,
+regardless of
+whether thirty minutes was
+necessary or sufficient.
+It was this courseware
+which was tedious rather
+than the machine itself.
+A second reason is the
+fear of complex machinery,
+symbolised in the
+children's story
+of the Sorcerer's
+Apprentice.
+The apprentice
+in the story used his
+master's magic broom
+to do the housework,
+but could not remember the
+magic words
+to switch the thing off.
+In the same way teachers
+sometimes feared the
+humiliation of not being
+able to control the
+machine if they should
+attempt to use it
+in an experimental way.
+The third reason is more
+subtle and less well
+publicised.
+Of those who teach foreign
+languages world wide,
+by no means all are expert
+speakers of the languages
+they teach.
+What the language
+laboratory did was
+to expose them
+to damaging comparisons
+with authentic language.
+The profession's response
+was to separate classwork
+and lab work,
+putting the language
+laboratory in a separate
+locked room,
+supplied with separate
+materials, and often
+supervised by a separate
+teacher, so
+that the authority
+of the class teacher could
+remain unthreatened.
+All three of these
+factors: guilt
+over the expense,
+fear of complex machinery,
+and resistance
+to authentic language,
+may also be affecting the
+profession's current
+attitude towards
+computers.
+The first one,
+however, namely the money
+problem, will probably not
+be so important
+for language teachers
+since it is not usually
+the language departments
+who will be asked
+to find the money
+for computer equipment.
+Instead, they will be
+using machines bought
+by physics
+and maths teachers
+who cannot fill all the
+timetable spots
+with computer work.
+The science teachers will
+be grateful
+if language teachers help
+them to justify their
+large investment.
+Fear of machinery is just
+as strong as it ever was,
+but computers themselves
+are becoming both more
+familiar in everyday life
+and easier
+to use as their designers
+learn new ways
+of making them
+'user-friendly'.
+Some teachers may still be
+afraid, but they will be
+forced to overcome their
+fear in order
+to cope with computers
+outside the classroom
+as well as
+in it.
+What is more,
+they will find
+that their pupils have no
+such fears.
+The final factor,
+fear of authenticity,
+will continue
+to be a real deterrent
+to the use
+of computers
+in language classes.
+The computer is not
+at present a device
+which handles spoken
+language.
+It will not expose any
+pronunciation problems,
+but it will present
+grammatical features
+in such a way
+that a teacher's errors
+cannot be concealed.
+The cowardly response
+would be to smother the
+machine with strict drills
+that stay within the
+narrow syllabus
+which the textbook covers
+and the teacher can
+handle.
+A better response,
+but one which demands new
+attitudes among teachers
+and among officials
+of education systems is
+for teachers
+to use the computers
+as learning aids,
+too.
+Teachers can say
+to their students,
+in effect,
+"We can both use this
+machine to help us learn."
+Teachers who present
+themselves as advanced
+learners rather
+than as unimpeachable
+authorities may find
+that they get better
+results and certainly can
+make better use
+of modern aids
+to learning
+than traditional teachers.
+They may also find
+that they enjoy themselves
+much more while they are
+doing it.
+
+FAST:
+The language laboratory
+used to be the great
+status symbol of the
+language teaching
+profession. Every school
+which could afford one had
+to have one or risk
+being thought behind the
+times. But the hoped-for
+results never came.
+Language laboratories were
+left unrepaired, sold off,
+or simply ignored. It is
+worth asking why. After
+all, the equipment is
+nothing more than a bank
+of tape recorders, arranged
+so that one can listen
+to recordings of native
+speakers or monitor one's
+own attempts to repeat or
+speak. Why has this useful
+device become associated
+with boredom and
+frustration rather than
+with excitement and
+success? There seem to be
+three main reasons. One is
+the burden of guilt imposed
+by the sheer cost of
+the equipment. When you
+have spent a very large
+amount of money, you want
+the equipment to be used
+purposefully and
+systematically rather than
+haphazardly or frivolously.
+This was why teachers
+tended to use banks of
+courseware which provided
+thirty minutes of drill
+work for each unit of
+the textbook, regardless of
+whether thirty minutes was
+necessary or sufficient. It
+was this courseware which
+was tedious rather than the
+machine itself. A second
+reason is the fear of
+complex machinery,
+symbolised in the
+children's story of the
+Sorcerer's Apprentice. The
+apprentice in the story
+used his master's magic
+broom to do the housework,
+but could not remember the
+magic words to switch the
+thing off. In the same
+way teachers sometimes
+feared the humiliation of
+not being able to control
+the machine if they should
+attempt to use it in
+an experimental way. The
+third reason is more subtle
+and less well publicised.
+Of those who teach foreign
+languages world wide, by no
+means all are expert
+speakers of the languages
+they teach. What the
+language laboratory did was
+to expose them to damaging
+comparisons with authentic
+language. The profession's
+response was to separate
+classwork and lab work,
+putting the language
+laboratory in a separate
+locked room, supplied with
+separate materials, and
+often supervised by a
+separate teacher, so that
+the authority of the class
+teacher could remain
+unthreatened. All three of
+these factors: guilt over
+the expense, fear of
+complex machinery, and
+resistance to authentic
+language, may also be
+affecting the profession's
+current attitude towards
+computers. The first one,
+however, namely the money
+problem, will probably not
+be so important for
+language teachers since it
+is not usually the language
+departments who will be
+asked to find the money
+for computer equipment.
+Instead, they will be using
+machines bought by physics
+and maths teachers who
+cannot fill all the
+timetable spots with
+computer work. The science
+teachers will be grateful
+if language teachers help
+them to justify their large
+investment. Fear of
+machinery is just as strong
+as it ever was, but
+computers themselves are
+becoming both more familiar
+in everyday life and easier
+to use as their designers
+learn new ways of making
+them 'user-friendly'. Some
+teachers may still be
+afraid, but they will be
+forced to overcome their
+fear in order to cope
+with computers outside the
+classroom as well as in
+it. What is more, they
+will find that their pupils
+have no such fears. The
+final factor, fear of
+authenticity, will continue
+to be a real deterrent
+to the use of computers
+in language classes. The
+computer is not at present
+a device which handles
+spoken language. It will
+not expose any
+pronunciation problems, but
+it will present grammatical
+features in such a way
+that a teacher's errors
+cannot be concealed. The
+cowardly response would be
+to smother the machine with
+strict drills that stay
+within the narrow syllabus
+which the textbook covers
+and the teacher can handle.
+A better response, but one
+which demands new attitudes
+among teachers and among
+officials of education
+systems is for teachers to
+use the computers as
+learning aids, too.
+Teachers can say to their
+students, in effect, "We
+can both use this machine
+to help us learn." Teachers
+who present themselves as
+advanced learners rather
+than as unimpeachable
+authorities may find that
+they get better results and
+certainly can make better
+use of modern aids to
+learning than traditional
+teachers. They may also
+find that they enjoy
+themselves much more while
+they are doing it.
+
+QUESTIONS:
+Q: The language laboratory was a machine to help with
+- reading and writing
+- listening
+- speaking
+* listening and speaking
+Q: Language laboratories were
+- small and simple
+- large but easy to use
+* expensive and complicated
+- cheap and complicated
