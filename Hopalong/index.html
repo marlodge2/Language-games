@@ -309,8 +309,15 @@
       <div id="readInner"></div>
       <div id="pauseOverlay">PAUSED</div>
     </div>
+    <div class="menubar" id="readTouchControls">
+      <button id="slowerBtn">&larr; Slower</button>
+      <button id="pauseBtn">&darr; Pause</button>
+      <button id="fasterBtn">&rarr; Faster</button>
+      <button id="homeBtn">Home</button>
+      <button id="finishBtn">Finish</button>
+    </div>
     <div class="read-controls-hint">
-      &larr; slower &nbsp;&nbsp; &rarr; faster &nbsp;&nbsp; &darr; pause/resume &nbsp;&nbsp;
+      On a keyboard: &larr; slower &nbsp;&nbsp; &rarr; faster &nbsp;&nbsp; &darr; pause/resume &nbsp;&nbsp;
       Home = back to start &nbsp;&nbsp; PgUp = back a bit &nbsp;&nbsp; Esc = finish
     </div>
   </div>
@@ -550,6 +557,7 @@ function beginReading() {
   layoutReadingViewport();
   showScreen("readingScreen");
   session.startTime = performance.now();
+  el("pauseBtn").textContent = "↓ Pause";
   logEvent(0);
   renderStatus();
   scheduleNextPhrase();
@@ -638,6 +646,7 @@ function togglePause() {
     pauseOverlay.style.display = "flex";
     clearTimeout(session.timerId);
   }
+  el("pauseBtn").textContent = session.paused ? "↓ Resume" : "↓ Pause";
 }
 function goHome() {
   clearTimeout(session.timerId);
@@ -656,6 +665,16 @@ function quitReading() {
   session.quit = true;
   finishReading();
 }
+
+// Touch-friendly buttons for the same actions as the keyboard
+// shortcuts below — an iPad's on-screen keyboard has no arrow keys,
+// Home, PgUp or Esc at all, so those shortcuts are unreachable by
+// touch without a physical/Bluetooth keyboard attached.
+el("slowerBtn").addEventListener("click", () => { if (session && !session.paused) slower(); });
+el("fasterBtn").addEventListener("click", () => { if (session && !session.paused) faster(); });
+el("pauseBtn").addEventListener("click", () => { if (session) togglePause(); });
+el("homeBtn").addEventListener("click", () => { if (session && !session.paused) goHome(); });
+el("finishBtn").addEventListener("click", () => { if (session) quitReading(); });
 
 document.addEventListener("keydown", (e) => {
   if (!session || !el("readingScreen").classList.contains("active")) return;
