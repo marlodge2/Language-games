@@ -99,5 +99,3 @@ string, and the bird flew
 away. He had to go
 back to his wife
 empty-handed after all.
-
-QUESTIONS:

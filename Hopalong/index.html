@@ -140,12 +140,6 @@
   }
   #readInner { padding: 20px; transition: transform 0.15s linear; }
   .phrase { display: inline; }
-  .phrase.centered-mode {
-    display: block;
-    text-align: center;
-    font-size: 1.6em;
-    padding: 10px 0;
-  }
   .read-controls-hint {
     max-width: 900px;
     margin: 10px auto 0 auto;
@@ -174,33 +168,6 @@
   }
   .report-stats { max-width: 480px; margin: 14px auto; text-align: left; font-size: 1.02em; }
   .report-stats div { margin: 4px 0; }
-
-  /* ---------- Questions ---------- */
-  .q-box {
-    background: #fff;
-    border: 2px solid #3366cc;
-    border-radius: 10px;
-    padding: 20px;
-    max-width: 600px;
-    margin: 0 auto 16px auto;
-    text-align: left;
-  }
-  .q-stem { font-weight: bold; margin-bottom: 12px; }
-  .q-option {
-    display: block;
-    width: 100%;
-    text-align: left;
-    margin: 6px 0;
-    padding: 10px 14px;
-    border-radius: 6px;
-    border: 1px solid #ccd4e6;
-    background: #fff;
-    color: #222;
-    cursor: pointer;
-  }
-  .q-option:hover { background: #f0f4fb; }
-  .q-option.picked { border-color: #3366cc; background: #eaf0fc; color: #1c3d8f; font-weight: bold; }
-  .q-option.correct-reveal { border-color: #c0392b; color: #c0392b; font-weight: bold; }
 
   /* ---------- Marked-up text (print view) ---------- */
   .marked-text {
@@ -253,17 +220,12 @@
   <!-- ============ LAUNCH SCREEN ============ -->
   <div id="launchScreen" class="screen active">
     <button id="startBtn" class="big-button primary">Start reading</button>
-    <button id="settingsBtn" class="big-button">Colour, layout &amp; speed range</button>
+    <button id="settingsBtn" class="big-button">Colour &amp; speed range</button>
   </div>
 
   <!-- ============ SETTINGS SCREEN ============ -->
   <div id="settingsScreen" class="screen">
     <div class="settings-grid">
-      <div class="settings-box">
-        <h3>Layout</h3>
-        <label><input type="radio" name="layout" value="80"> 80-column &mdash; normal book-style paragraph</label>
-        <label><input type="radio" name="layout" value="40"> 40-column &mdash; large, one phrase at a time</label>
-      </div>
       <div class="settings-box">
         <h3>Speed range</h3>
         <label><input type="radio" name="range" value="slow"> SLOW (50&ndash;300 wpm, short phrases)</label>
@@ -330,20 +292,7 @@
     <div class="menubar">
       <button id="printBtn">Print marked-up text</button>
       <button id="readAgainBtn">Read again</button>
-      <button id="answerQBtn">Answer questions</button>
       <button id="reportExitBtn" class="primary">Main menu</button>
-    </div>
-  </div>
-
-  <!-- ============ QUESTIONS SCREEN ============ -->
-  <div id="questionsScreen" class="screen">
-    <h2>Comprehension questions</h2>
-    <div id="qBox" class="q-box"></div>
-    <div class="menubar">
-      <button id="qPrevBtn">&larr; Previous</button>
-      <button id="qNextBtn">Next &rarr;</button>
-      <button id="qCheckBtn">Check all answers</button>
-      <button id="qDoneBtn" class="primary">Done</button>
     </div>
   </div>
 
@@ -388,7 +337,7 @@ const STORY_FILES = [
 
 function parseStoryFile(text) {
   const lines = text.split(/\r?\n/);
-  const story = { title: "", difficulty: 1, intro: "", slow: [], fast: [], questions: [] };
+  const story = { title: "", difficulty: 1, intro: "", slow: [], fast: [], slowBreaks: new Set(), fastBreaks: new Set() };
   let section = null;
   let introLines = [];
   for (const line of lines) {
@@ -400,17 +349,12 @@ function parseStoryFile(text) {
     if (line === "QUESTIONS:") { section = "questions"; continue; }
     if (section === "intro") {
       introLines.push(line);
-    } else if (section === "slow" && line.trim()) {
+    } else if (section === "slow") {
+      if (!line.trim()) { if (story.slow.length) story.slowBreaks.add(story.slow.length - 1); continue; }
       story.slow.push(line);
-    } else if (section === "fast" && line.trim()) {
+    } else if (section === "fast") {
+      if (!line.trim()) { if (story.fast.length) story.fastBreaks.add(story.fast.length - 1); continue; }
       story.fast.push(line);
-    } else if (section === "questions") {
-      if (line.startsWith("Q: ")) {
-        story.questions.push({ stem: line.slice(3).trim(), options: [] });
-      } else if (line.startsWith("* ") || line.startsWith("- ")) {
-        const q = story.questions[story.questions.length - 1];
-        q.options.push({ text: line.slice(2).trim(), correct: line.startsWith("* ") });
-      }
     }
   }
   story.intro = introLines.join("\n").trim();
@@ -449,7 +393,7 @@ function loadSettings() {
     const s = JSON.parse(localStorage.getItem(SETTINGS_KEY));
     if (s) return s;
   } catch (e) {}
-  return { layout: "80", range: "slow", fore: "Green", ground: "White", high: "Black" };
+  return { range: "slow", fore: "Green", ground: "White", high: "Black" };
 }
 function saveSettings() { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); }
 let settings = loadSettings();
@@ -458,7 +402,7 @@ let settings = loadSettings();
 // ------------------------------
 // DOM references
 // ------------------------------
-const screens = ["launchScreen", "settingsScreen", "listScreen", "introScreen", "readingScreen", "reportScreen", "questionsScreen", "printScreen"];
+const screens = ["launchScreen", "settingsScreen", "listScreen", "introScreen", "readingScreen", "reportScreen", "printScreen"];
 function el(id) { return document.getElementById(id); }
 function showScreen(name) {
   screens.forEach(s => el(s).classList.remove("active"));
@@ -487,13 +431,7 @@ const reportStats = el("reportStats");
 const graphCanvas = el("graphCanvas");
 const printBtn = el("printBtn");
 const readAgainBtn = el("readAgainBtn");
-const answerQBtn = el("answerQBtn");
 const reportExitBtn = el("reportExitBtn");
-const qBox = el("qBox");
-const qPrevBtn = el("qPrevBtn");
-const qNextBtn = el("qNextBtn");
-const qCheckBtn = el("qCheckBtn");
-const qDoneBtn = el("qDoneBtn");
 const printTitle = el("printTitle");
 const markedText = el("markedText");
 const printBackBtn = el("printBackBtn");
@@ -515,7 +453,6 @@ function populateColorSelects() {
 }
 
 function applySettingsToUI() {
-  document.querySelector(`input[name=layout][value="${settings.layout}"]`).checked = true;
   document.querySelector(`input[name=range][value="${settings.range}"]`).checked = true;
   foreSelect.value = settings.fore;
   groundSelect.value = settings.ground;
@@ -530,7 +467,6 @@ function renderColorSample() {
   sampleHighlight.style.fontWeight = "bold";
 }
 
-document.querySelectorAll('input[name=layout]').forEach(r => r.addEventListener("change", e => { settings.layout = e.target.value; saveSettings(); }));
 document.querySelectorAll('input[name=range]').forEach(r => r.addEventListener("change", e => { settings.range = e.target.value; saveSettings(); }));
 foreSelect.addEventListener("change", () => { settings.fore = foreSelect.value; saveSettings(); renderColorSample(); });
 groundSelect.addEventListener("change", () => { settings.ground = groundSelect.value; saveSettings(); renderColorSample(); });
@@ -594,12 +530,13 @@ let session = null;
 
 function buildSession(story) {
   const phrases = settings.range === "slow" ? story.slow : story.fast;
+  const breaks = settings.range === "slow" ? story.slowBreaks : story.fastBreaks;
   const avgLen = story.wordTotal / phrases.length;
   const minimum = settings.range === "slow" ? 50 : 100;
   const maximum = Math.max(minimum + 10, Math.floor(100 * avgLen));
   const startSpeed = settings.range === "slow" ? 120 : 180;
   return {
-    story, phrases, avgLen, minimum, maximum,
+    story, phrases, breaks, avgLen, minimum, maximum,
     speed: clamp(startSpeed, minimum, maximum),
     index: 0,
     records: [], // {index, speed, pauseSecs}
@@ -639,10 +576,12 @@ function layoutReadingViewport() {
   const frag = document.createDocumentFragment();
   session.phrases.forEach((p, i) => {
     const span = document.createElement("span");
-    span.className = "phrase" + (settings.layout === "40" ? " centered-mode" : "");
-    span.textContent = p + (settings.layout === "80" ? " " : "");
+    span.className = "phrase";
+    const atBreak = session.breaks && session.breaks.has(i);
+    span.textContent = p + (!atBreak ? " " : "");
     span.dataset.index = i;
     frag.appendChild(span);
+    if (atBreak) frag.appendChild(document.createElement("br"));
   });
   readInner.appendChild(frag);
   readInner.style.transform = "translateY(0px)";
@@ -841,62 +780,13 @@ readAgainBtn.addEventListener("click", () => {
   showScreen("listScreen");
   renderTextList();
 });
-answerQBtn.addEventListener("click", () => {
-  if (!currentStory.questions.length) { alert("There are no comprehension questions for this text."); return; }
-  startQuestions();
-});
 reportExitBtn.addEventListener("click", () => showScreen("launchScreen"));
-
-
-// ------------------------------
-// Questions screen
-// ------------------------------
-let qState = null;
-function startQuestions() {
-  qState = { index: 0, picks: currentStory.questions.map(() => null), checking: false };
-  showScreen("questionsScreen");
-  renderQuestion();
-}
-function renderQuestion() {
-  const q = currentStory.questions[qState.index];
-  qBox.innerHTML = "";
-  const stem = document.createElement("div");
-  stem.className = "q-stem";
-  stem.textContent = `Question ${qState.index + 1} of ${currentStory.questions.length}: ${q.stem}`;
-  qBox.appendChild(stem);
-
-  q.options.forEach((opt, i) => {
-    const btn = document.createElement("button");
-    btn.className = "q-option";
-    btn.textContent = opt.text;
-    if (qState.picks[qState.index] === i) btn.classList.add("picked");
-    if (qState.checking && opt.correct && qState.picks[qState.index] !== i) btn.classList.add("correct-reveal");
-    btn.addEventListener("click", () => {
-      if (qState.checking) return;
-      qState.picks[qState.index] = i;
-      renderQuestion();
-    });
-    qBox.appendChild(btn);
-  });
-}
-qPrevBtn.addEventListener("click", () => { qState.index = (qState.index - 1 + currentStory.questions.length) % currentStory.questions.length; renderQuestion(); });
-qNextBtn.addEventListener("click", () => { qState.index = (qState.index + 1) % currentStory.questions.length; renderQuestion(); });
-qCheckBtn.addEventListener("click", () => {
-  qState.checking = true;
-  const right = currentStory.questions.filter((q, i) => {
-    const pickIdx = qState.picks[i];
-    return pickIdx !== null && q.options[pickIdx].correct;
-  }).length;
-  qCheckBtn.textContent = `Score: ${right} out of ${currentStory.questions.length}`;
-  qCheckBtn.disabled = true;
-  renderQuestion();
-});
-qDoneBtn.addEventListener("click", () => showScreen("reportScreen"));
 
 
 // ------------------------------
 // Marked-up text (print view) — the one print feature the original
 // actually finished (the "print report" option was a stub even in
+
 // the source: "This routine is not yet enabled.")
 // ------------------------------
 printBtn.addEventListener("click", () => {

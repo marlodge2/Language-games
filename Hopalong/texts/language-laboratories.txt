@@ -54,6 +54,7 @@ with boredom
 and frustration rather
 than with excitement
 and success?
+
 There seem
 to be three main reasons.
 One is the burden
@@ -81,6 +82,7 @@ necessary or sufficient.
 It was this courseware
 which was tedious rather
 than the machine itself.
+
 A second reason is the
 fear of complex machinery,
 symbolised in the
@@ -91,8 +93,8 @@ The apprentice
 in the story used his
 master's magic broom
 to do the housework,
-but could not remember the
-magic words
+but could not remember
+the magic words
 to switch the thing off.
 In the same way teachers
 sometimes feared the
@@ -101,6 +103,7 @@ able to control the
 machine if they should
 attempt to use it
 in an experimental way.
+
 The third reason is more
 subtle and less well
 publicised.
@@ -123,8 +126,8 @@ locked room,
 supplied with separate
 materials, and often
 supervised by a separate
-teacher, so
-that the authority
+teacher, so that
+the authority
 of the class teacher could
 remain unthreatened.
 All three of these
@@ -133,8 +136,8 @@ over the expense,
 fear of complex machinery,
 and resistance
 to authentic language,
-may also be affecting the
-profession's current
+may also be affecting
+the profession's current
 attitude towards
 computers.
 The first one,
@@ -159,6 +162,7 @@ be grateful
 if language teachers help
 them to justify their
 large investment.
+
 Fear of machinery is just
 as strong as it ever was,
 but computers themselves
@@ -169,18 +173,19 @@ to use as their designers
 learn new ways
 of making them
 'user-friendly'.
-Some teachers may still be
-afraid, but they will be
-forced to overcome their
-fear in order
-to cope with computers
+Some teachers may still
+be afraid, but they
+will be forced 
+to overcome their fear 
+in order to cope 
+with computers
 outside the classroom
-as well as
-in it.
+as well as in it.
 What is more,
 they will find
-that their pupils have no
-such fears.
+that their pupils have
+no such fears.
+
 The final factor,
 fear of authenticity,
 will continue
@@ -190,8 +195,8 @@ of computers
 in language classes.
 The computer is not
 at present a device
-which handles spoken
-language.
+which handles
+spoken language.
 It will not expose any
 pronunciation problems,
 but it will present
@@ -205,29 +210,30 @@ machine with strict drills
 that stay within the
 narrow syllabus
 which the textbook covers
-and the teacher can
-handle.
+and the teacher
+can handle.
 A better response,
-but one which demands new
-attitudes among teachers
+but one which demands
+new attitudes among teachers
 and among officials
-of education systems is
-for teachers
+of education systems
+is for teachers
 to use the computers
-as learning aids,
-too.
+as learning aids, too.
 Teachers can say
 to their students,
 in effect,
-"We can both use this
-machine to help us learn."
-Teachers who present
-themselves as advanced
-learners rather
-than as unimpeachable
-authorities may find
-that they get better
-results and certainly can
+"We can both use 
+this machine 
+to help us learn."
+Teachers who 
+present themselves 
+as advanced learners 
+rather than 
+as unimpeachable authorities 
+may find that they 
+get better results 
+and certainly can
 make better use
 of modern aids
 to learning
@@ -411,15 +417,3 @@ teachers. They may also
 find that they enjoy
 themselves much more while
 they are doing it.
-
-QUESTIONS:
-Q: The language laboratory was a machine to help with
-- reading and writing
-- listening
-- speaking
-* listening and speaking
-Q: Language laboratories were
-- small and simple
-- large but easy to use
-* expensive and complicated
-- cheap and complicated
