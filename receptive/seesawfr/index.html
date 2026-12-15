@@ -7,19 +7,86 @@
 
 <style>
 /* ---------------------------
+   COLOUR SYSTEM
+   (This is the shared palette — reuse these variables
+   when bringing other pages onto the same look.)
+---------------------------- */
+
+:root {
+  --color-bg: #f6f5f1;
+  --color-surface: #ffffff;
+  --color-text: #22262b;
+  --color-muted: #5b6570;
+  --color-border: #e3e0d8;
+  --color-accent: #0e8c62;
+  --color-accent-dark: #0a6b4a;
+  --shadow-sm: 0 2px 6px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 14px rgba(0,0,0,0.12);
+  --radius: 12px;
+}
+
+
+/* ---------------------------
    GENERAL PAGE LAYOUT
 ---------------------------- */
 
 body {
-  font-family: Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   margin: 20px;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+a {
+  color: var(--color-accent);
+}
+
+a:hover {
+  color: var(--color-accent-dark);
+}
+
+#startup-screen {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 25px 30px;
+  background-color: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+
+#startup-screen h2 {
+  margin-top: 0;
+  color: var(--color-text);
+}
+
+#startup-screen p {
+  text-align: justify;
+  line-height: 1.5em;
+  color: var(--color-text);
+}
+
+#startup-screen button {
+  padding: 10px 16px;
+  margin: 6px;
+  font-size: 1em;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--color-accent);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+#startup-screen button:hover {
+  background-color: var(--color-accent-dark);
 }
 
 #children-area {
   display: flex;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 20px;
+  flex-wrap: nowrap;
+  gap: 10px;
   margin-bottom: 20px;
   position: relative;
   z-index: 10;
@@ -33,9 +100,11 @@ body {
 .child-box {
   background: #fff;
   border-radius: 12px;
-  padding: 10px;
-  margin: 8px;
-  width: 120px;
+  padding: 8px 4px;
+  margin: 0;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 120px;
   text-align: center;
   box-shadow: 0 3px 6px rgba(0,0,0,0.2);
   transition: transform 0.2s, border 0.2s;
@@ -73,6 +142,8 @@ body {
 .child-avatar {
   width: 60px;
   height: 60px;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
   background: #ddd url('default-avatar.png') center/cover no-repeat;
   border-radius: 50%;
   margin: 0 auto 6px auto;
@@ -86,7 +157,7 @@ body {
   margin-top: 6px;
   font-size: 14px;
   font-weight: bold;
-  color: #444;
+  color: var(--color-muted);
 }
 
 .child-guess-row {
@@ -103,6 +174,29 @@ body {
 .child-box .guess-feedback {
   margin-left: 6px;
   font-weight: bold;
+}
+
+@media (max-width: 900px) {
+  #children-area {
+    overflow-x: auto;
+  }
+  .child-avatar {
+    width: 44px;
+    height: 44px;
+  }
+  .child-name {
+    font-size: 0.85em;
+  }
+  .child-weight {
+    font-size: 12px;
+  }
+  .child-placement-hint {
+    font-size: 0.6em;
+  }
+  .child-box .guess-input {
+    width: 34px;
+    font-size: 0.8em;
+  }
 }
 
 
@@ -226,18 +320,36 @@ body {
   margin-bottom: 15px;
 }
 
+#controls button {
+  padding: 8px 14px;
+  margin: 4px;
+  font-size: 0.95em;
+  border: 1px solid var(--color-accent);
+  border-radius: 8px;
+  background-color: var(--color-surface);
+  color: var(--color-accent);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+#controls button:hover {
+  background-color: var(--color-accent);
+  color: #fff;
+}
+
 #report-box {
-  border: 1px solid #ccc;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
   padding: 10px;
   height: 120px;
   overflow-y: auto;
-  background: #fafafa;
+  background: var(--color-surface);
   margin-bottom: 10px;
 }
 
 #status-box {
   font-weight: bold;
-  color: green;
+  color: var(--color-accent-dark);
   text-align: center;
   margin-top: 10px;
 }
@@ -248,8 +360,47 @@ body {
   margin: 10px auto;
   padding: 10px;
   font-size: 1.1em;
+  border: none;
   border-radius: 8px;
+  background-color: var(--color-accent);
+  color: #fff;
   cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.final-button:hover {
+  background-color: var(--color-accent-dark);
+}
+
+#print-button {
+  display: none;
+}
+
+#print-area {
+  display: none;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #print-area, #print-area * {
+    visibility: visible;
+  }
+  #print-area {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+  #print-area h2 {
+    margin-bottom: 4px;
+  }
+  #print-area ul {
+    margin: 0 0 16px 0;
+    padding-left: 20px;
+  }
 }
 </style>
  <!-- Privacy-friendly analytics by Plausible -->
@@ -269,20 +420,20 @@ body {
             plausible.o = i || {};
           }));
       plausible.init();
-  </script>   
+  </script>
 </head>
 <body>
 
 
-<div id="startup-screen" style="text-align:center; padding:20px;">
+<div id="startup-screen">
   <h2>Balançoire<br>un jeu pour apprenants de langues<br>par John Higgins, 2026</h2>
   <p>
     Vous voyez six enfants et vous connaissez le poids d'un, deux ou trois d'entre eux.<br>
-    Cliquez sur un enfant pour le placer sur la balançoire &mdash; cliquez à nouveau pour le mettre de l'autre côté,<br>
+    Cliquez sur un enfant pour le placer sur la balançoire &mdash; cliquez à nouveau pour le mettre de l'autre côté,
     et une troisième fois pour le retirer. La balançoire réagit dès que vous placez quelqu'un.<br>
     Utilisez les résultats pour déduire les poids cachés. <br>Entrez vos estimations sous chaque enfant. <br>
     Souvenez-vous que <em>un peu plus/moins</em> signifie une différence de 1 à 3 kilos,<br>
-    <em>plus/moins</em> signifie 4 à 6 kilos,<br> et <em>beaucoup plus/moins</em> signifie 7 kilos ou plus.
+    <em>plus/moins</em> signifie 4 à 6 kilos, et <em>beaucoup plus/moins</em> signifie 7 kilos ou plus.
   </p>
   <p>Choisissez une difficulté :</p>
 
@@ -319,10 +470,13 @@ body {
   <div id="controls">
     <button onclick="clearSeesaw()">Effacer la balançoire</button>
     <button onclick="giveUp()">Abandonner</button>
+    <button id="print-button" onclick="printClues()">Imprimer les enfants et les indices</button>
   </div>
 
   <div id="report-box"></div>
   <div id="status-box"></div>
+
+  <div id="print-area"></div>
 
 </div>
 
@@ -336,6 +490,7 @@ let children = [];
 let leftSideChildren = [];
 let rightSideChildren = [];
 let revealedChildren = [];
+let weighedCombos = new Set();
 
 // Wrong guess counter
 let totalWrongGuesses = 0;
@@ -351,7 +506,7 @@ function startGame(level) {
   initGame(level);
 }
 
-function weightsValid(weights) {
+function weightsValid(weights, maxPairs) {
   const counts = {};
   weights.forEach(w => counts[w] = (counts[w] || 0) + 1);
 
@@ -360,17 +515,22 @@ function weightsValid(weights) {
     if (counts[w] > 2) return false;
     if (counts[w] === 2) pairCount++;
   }
-  return pairCount <= 2;
+  return pairCount <= maxPairs;
 }
 
-function generateWeights(count) {
+function generateWeights(count, min, max) {
+  // Narrow ranges (e.g. hard mode) may not have enough distinct values to
+  // keep duplicates down to 2 pairs, so relax the limit just enough to stay solvable.
+  const distinctValues = max - min + 1;
+  const maxPairs = Math.max(2, count - distinctValues);
+
   let weights;
   do {
     weights = [];
     for (let i = 0; i < count; i++) {
-      weights.push(20 + Math.floor(Math.random() * 11));
+      weights.push(min + Math.floor(Math.random() * (max - min + 1)));
     }
-  } while (!weightsValid(weights));
+  } while (!weightsValid(weights, maxPairs));
   return weights;
 }
 
@@ -379,6 +539,7 @@ function initGame(level) {
   leftSideChildren = [];
   rightSideChildren = [];
   revealedChildren = [];
+  weighedCombos = new Set();
 
   totalWrongGuesses = 0;
 
@@ -386,20 +547,24 @@ function initGame(level) {
   document.getElementById("right-children").innerHTML = "";
   document.getElementById("report-box").innerHTML = "";
   document.getElementById("status-box").textContent = "";
+  document.getElementById("print-button").style.display = "none";
 
   const bar = document.getElementById("seesaw-bar");
   bar.style.transform = "translateX(-50%) rotate(0deg)";
-
-  // Assign random weights (no more than 2 pairs of identical weights)
-  const weights = generateWeights(childNames.length);
-  childNames.forEach((name, i) => {
-    children.push({ name, weight: weights[i], revealed: false, guesses: [], side: null });
-  });
 
   // Difficulty: how many weights to reveal
   let revealCount = 1;
   if (level === "easy") revealCount = 3;
   if (level === "moderate") revealCount = 2;
+
+  // Difficulty: weight range (harder difficulty = narrower, closer weights)
+  const [minWeight, maxWeight] = level === "hard" ? [24, 26] : [22, 28];
+
+  // Assign random weights (no more than 2 pairs of identical weights)
+  const weights = generateWeights(childNames.length, minWeight, maxWeight);
+  childNames.forEach((name, i) => {
+    children.push({ name, weight: weights[i], revealed: false, guesses: [], side: null });
+  });
 
   const shuffled = [...children].sort(() => Math.random() - 0.5);
   revealedChildren = shuffled.slice(0, revealCount);
@@ -467,7 +632,7 @@ function renderChildren() {
       guessButton.textContent = "OK";
       guessButton.className = "guess-submit";
       guessButton.onclick = () => {
-        checkGuess(child.name, guessInput.value);
+        checkGuess(child.name, guessInput);
       };
 
       const feedback = document.createElement("span");
@@ -612,6 +777,16 @@ function weighNow() {
     return;
   }
 
+  // Skip groupings that have already been weighed (in either left/right
+  // arrangement) — re-testing the same combination isn't a new clue.
+  const leftKey = leftSideChildren.map(c => c.name).sort().join(",");
+  const rightKey = rightSideChildren.map(c => c.name).sort().join(",");
+  const comboKey = [leftKey, rightKey].sort().join("|");
+  if (weighedCombos.has(comboKey)) {
+    return;
+  }
+  weighedCombos.add(comboKey);
+
   const report = makeReportText(
     leftSideChildren,
     rightSideChildren,
@@ -624,6 +799,36 @@ function weighNow() {
   entry.textContent = report;
   box.appendChild(entry);
   box.scrollTop = box.scrollHeight;
+
+  if (weighedCombos.size >= 6) {
+    document.getElementById("print-button").style.display = "inline-block";
+  }
+}
+
+
+// ---------------------------
+// PRINT CHILDREN + CLUES
+// ---------------------------
+
+function printClues() {
+  const childLines = children.map(c => {
+    const weightText = c.revealed ? `${c.weight} kg` : "? kg";
+    return `<li>${c.name} : ${weightText}</li>`;
+  }).join("");
+
+  const clueLines = Array.from(document.getElementById("report-box").children)
+    .map(entry => `<li>${entry.textContent}</li>`)
+    .join("");
+
+  const printArea = document.getElementById("print-area");
+  printArea.innerHTML = `
+    <h2>Enfants et poids connus</h2>
+    <ul>${childLines}</ul>
+    <h2>Indices jusqu'ici</h2>
+    <ul>${clueLines}</ul>
+  `;
+
+  window.print();
 }
 
 
@@ -686,14 +891,15 @@ function giveUp() {
 // GUESS CHECKING
 // ---------------------------
 
-function checkGuess(childName, guessValue) {
+function checkGuess(childName, inputEl) {
   const child = children.find(c => c.name === childName);
   const feedback = document.getElementById("feedback-" + childName);
 
-  const guess = Number(guessValue);
+  const guess = Number(inputEl.value);
   if (isNaN(guess)) {
     feedback.textContent = "✗";
     feedback.style.color = "red";
+    inputEl.value = "";
     return;
   }
 
@@ -713,6 +919,7 @@ function checkGuess(childName, guessValue) {
   } else {
     feedback.textContent = "✗";
     feedback.style.color = "red";
+    inputEl.value = "";
     totalWrongGuesses++;
   }
 }

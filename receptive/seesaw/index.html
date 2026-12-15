@@ -633,7 +633,7 @@ function renderChildren() {
       guessButton.textContent = "OK";
       guessButton.className = "guess-submit";
       guessButton.onclick = () => {
-        checkGuess(child.name, guessInput.value);
+        checkGuess(child.name, guessInput);
       };
 
       const feedback = document.createElement("span");
@@ -892,14 +892,15 @@ function giveUp() {
 // GUESS CHECKING
 // ---------------------------
 
-function checkGuess(childName, guessValue) {
+function checkGuess(childName, inputEl) {
   const child = children.find(c => c.name === childName);
   const feedback = document.getElementById("feedback-" + childName);
 
-  const guess = Number(guessValue);
+  const guess = Number(inputEl.value);
   if (isNaN(guess)) {
     feedback.textContent = "✗";
     feedback.style.color = "red";
+    inputEl.value = "";
     return;
   }
 
@@ -919,6 +920,7 @@ function checkGuess(childName, guessValue) {
   } else {
     feedback.textContent = "✗";
     feedback.style.color = "red";
+    inputEl.value = "";
     totalWrongGuesses++;
   }
 }
