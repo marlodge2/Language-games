@@ -178,9 +178,13 @@
 
     <div class="digital" id="digitalReadout"></div>
 
-    <div class="arrow-row">
+    <div class="arrow-row" style="margin-bottom:10px;">
       <button id="leftBtn" type="button">&larr; &minus;1 min</button>
       <button id="rightBtn" type="button">+1 min &rarr;</button>
+    </div>
+    <div class="arrow-row">
+      <button id="hourDownBtn" type="button">&larr; &minus;1 hour</button>
+      <button id="hourUpBtn" type="button">+1 hour &rarr;</button>
     </div>
 
     <div class="register-row" id="registerRow" style="display:none;">
@@ -194,7 +198,7 @@
     </div>
 
     <label id="speakToggleRow" style="display:none; text-align:center; font-size:0.85rem; color:var(--muted); margin-top:10px;">
-      <input type="checkbox" id="speakToggle" /> <span id="speakToggleLabel">Sound On</span>
+      <input type="checkbox" id="speakToggle" /> <span id="speakToggleLabel">Sound is off</span>
     </label>
   </div>
 
@@ -203,8 +207,8 @@
     <p>
       Two clock faces rather than one, because a single analogue face can't tell you whether it's
       morning or evening &mdash; whichever half of the day isn't current is greyed out, and the figures
-      underneath give the unambiguous 24-hour version. The left/right arrows move by one minute at a
-      time, so you can land on any exact time.
+      underneath give the unambiguous 24-hour version. The top pair of arrows moves by one minute at a
+      time, so you can land on any exact time; the bottom pair jumps a whole hour.
     </p>
     <p>
       Thai has a genuinely different system worth knowing about: the hour-word changes shape four
@@ -471,6 +475,8 @@
   var digitalReadout = document.getElementById("digitalReadout");
   var leftBtn = document.getElementById("leftBtn");
   var rightBtn = document.getElementById("rightBtn");
+  var hourDownBtn = document.getElementById("hourDownBtn");
+  var hourUpBtn = document.getElementById("hourUpBtn");
   var registerRow = document.getElementById("registerRow");
   var formalBtn = document.getElementById("formalBtn");
   var casualBtn = document.getElementById("casualBtn");
@@ -486,7 +492,7 @@
   var speakToggleLabel = document.getElementById("speakToggleLabel");
 
   function updateSpeakLabel() {
-    speakToggleLabel.textContent = speakEnabled ? "Sound Off" : "Sound On";
+    speakToggleLabel.textContent = speakEnabled ? "Sound is on" : "Sound is off";
   }
 
   if (speechSupported) {
@@ -652,6 +658,16 @@
   ["pointerup", "pointerleave", "pointercancel"].forEach(function (evt) {
     leftBtn.addEventListener(evt, stopHold);
     rightBtn.addEventListener(evt, stopHold);
+  });
+
+  // Hour buttons: one hour per click, keeping the minute; wraps past midnight.
+  hourDownBtn.addEventListener("click", function () {
+    state.hour = (state.hour + 23) % 24;
+    render();
+  });
+  hourUpBtn.addEventListener("click", function () {
+    state.hour = (state.hour + 1) % 24;
+    render();
   });
 
   // Click a clock face to jump straight to that half of the day, keeping
