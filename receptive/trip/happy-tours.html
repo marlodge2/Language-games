@@ -252,12 +252,13 @@
     <div class="controls">
       <button class="btn-primary" id="clueBtn">Get a clue</button>
       <button class="btn-ghost" id="giveupBtn">Give up</button>
+      <button class="btn-ghost" id="soundBtn" title="Sound on/off" aria-pressed="true">🔊</button>
     </div>
   </div>
 
   <div class="score-board" id="scoreBoard">Found: 0 / 7 · Wrong guesses: 0</div>
 
-  <footer>Happy Tours · a logic puzzle for practising past simple, past continuous and past perfect forms</footer>
+  <footer>Happy Tours · a logic puzzle for practising past simple, past continuous and past perfect forms<br><a href="happy-tours.html">English</a> · <a href="fr-trip.html">Français</a> · <a href="de-trip.html">Deutsch</a> · <a href="Thai-Trip.html">ภาษาไทย</a></footer>
 
 </div>
 
@@ -713,6 +714,7 @@ function getClue() {
   const text = puzzle.getClue();
   if (text) {
     appendClue(text);
+    speakClue(text);
     if (puzzle.solvedCount > solvedBefore) beep(880, 0.1, "sine");
   } else {
     setStatus("No more clues needed — everything left can be worked out from what you already have. Check the glowing days!");
@@ -742,6 +744,16 @@ function finishGame(found) {
 }
 
 let soundOn = true;
+
+// Read a clue aloud when sound is on; a new clue cuts off one still being read.
+function speakClue(text) {
+  if (!soundOn || !("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-GB";
+  u.rate = 0.9;
+  window.speechSynthesis.speak(u);
+}
 function beep(freq, dur, type) {
   if (!soundOn) return;
   try {
@@ -758,6 +770,7 @@ function beep(freq, dur, type) {
 }
 
 function newGame() {
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   ended = false;
   selectedTown = null;
   const region = pickRegion();
@@ -776,6 +789,12 @@ function newGame() {
 
 $("clueBtn").addEventListener("click", getClue);
 $("giveupBtn").addEventListener("click", giveUp);
+$("soundBtn").addEventListener("click", () => {
+  soundOn = !soundOn;
+  $("soundBtn").textContent = soundOn ? "🔊" : "🔇";
+  $("soundBtn").setAttribute("aria-pressed", String(soundOn));
+  if (!soundOn && "speechSynthesis" in window) window.speechSynthesis.cancel();
+});
 $("playAgainBtn").addEventListener("click", newGame);
 $("quitBtn").addEventListener("click", () => { window.location.href = "https://marlodge.net"; });
 
