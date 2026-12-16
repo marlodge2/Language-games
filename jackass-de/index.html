@@ -593,7 +593,7 @@ newTopicBtn.addEventListener("click", async () => {
 restoreBtn.addEventListener("click", () => {
   const id = topicIdFor(game.topic);
   const old = loadJSON(oldKeyFor(id));
-  if (!old) { alert("Es gibt noch keine fr&uuml;here Version dieses Themas zum Wiederherstellen."); return; }
+  if (!old) { alert("Es gibt noch keine frühere Version dieses Themas zum Wiederherstellen."); return; }
   saveJSON(oldKeyFor(id), game);
   game = old;
   writeData();
@@ -624,24 +624,24 @@ writeMainMenuBtn.addEventListener("click", () => { showScreen("launch"); refresh
 // Build-your-own category
 // ==================================================================
 function buildOwnCategory() {
-  const countableAns = confirm("Sind alle Dinge z&auml;hlbare Substantive im Singular, wie \"eine Katze\" oder \"ein Lastwagen\"?\n\nOK = Ja, Abbrechen = Nein");
+  const countableAns = confirm("Sind alle Dinge zählbare Substantive im Singular, wie \"eine Katze\" oder \"ein Lastwagen\"?\n\nOK = Ja, Abbrechen = Nein");
   const countable = countableAns;
 
   const properNames = countable
     ? confirm("Sind die Dinge Eigennamen, wie \"Paris\" oder \"der Everest\", die nie einen Artikel bekommen?\n\nOK = Ja, Abbrechen = Nein")
     : false;
 
-  const topic = prompt("Vervollst&auml;ndige den Satz: \"Das heutige Thema ist ...\"");
+  const topic = prompt("Vervollständige den Satz: \"Das heutige Thema ist ...\"");
   if (!topic) return null;
 
   const superordPrompt = countable
-    ? "Vervollst&auml;ndige den Satz: \"Denk an ein .... und ich versuche es zu erraten.\""
-    : "Vervollst&auml;ndige den Satz: \"Denk an eine Art .... und ich versuche es zu erraten.\"";
+    ? "Vervollständige den Satz: \"Denk an ein .... und ich versuche es zu erraten.\""
+    : "Vervollständige den Satz: \"Denk an eine Art .... und ich versuche es zu erraten.\"";
   let superord = prompt(superordPrompt);
   if (!superord) return null;
   superord = (countable ? "ein " : "eine Art ") + superord;
 
-  const super1 = prompt("Vervollst&auml;ndige den Satz: \"Macht dein ... etwas Bestimmtes?\"");
+  const super1 = prompt("Vervollständige den Satz: \"Macht dein ... etwas Bestimmtes?\"");
   if (!super1) return null;
 
   const needsArticleHint = countable && !properNames;
@@ -655,11 +655,11 @@ function buildOwnCategory() {
 
   let pron, rest;
   while (true) {
-    const f = prompt(`Gib mir eine JA/NEIN-Frage, um ${b} von ${d} zu unterscheiden. (Beginne mit ER, SIE oder ES.)`);
+    const f = prompt(`Nenne mir einen Unterschied zwischen ${b} und ${d}. (Beginne mit ER, SIE oder ES.)`);
     if (!f) return null;
     const parsed = qparse(f);
     if (parsed.error === null) { pron = parsed.pron; rest = parsed.rest; break; }
-    alert("Die Frage muss mit ER, SIE oder ES beginnen, gefolgt vom Verb. Versuch es noch einmal.");
+    alert("Der Satz muss mit ER, SIE oder ES beginnen, gefolgt vom Verb. Versuch es noch einmal.");
   }
   if (rest.endsWith("?")) rest = rest.slice(0, -1).trim();
 
@@ -746,7 +746,7 @@ function answer(isYes) {
     const branch = isYes ? yesPtr : noPtr;
     const goesTo = isYes ? game.pointer[yesPtr][0] : game.pointer[noPtr][1];
     if (goesTo === -1) {
-      learnLabel.textContent = "Ich wei&szlig; es, es ist " + game.textitems[branch] + ". Stimmt das?";
+      learnLabel.textContent = "Ich weiß es, es ist " + game.textitems[branch] + ". Stimmt das?";
       editcurrent = branch;
       phase = 3;
       fromyes = isYes;
@@ -766,7 +766,7 @@ function answer(isYes) {
     }
   } else if (phase === 3) {
     if (isYes) {
-      learnLabel.textContent = "Wie schlau ich bin! M&ouml;chtest du es noch einmal versuchen?";
+      learnLabel.textContent = "Wie schlau ich bin! Möchtest du es noch einmal versuchen?";
       phase = 1;
       renderPlayAgain();
     } else {
@@ -828,7 +828,7 @@ function beginTeaching(fromYesBranch) {
 function submitAnimal(raw) {
   newanimal = raw.trim();
   if (newanimal.length <= 2) return;
-  learnLabel.textContent = `Gib mir eine Frage, um ${oldanimal} von ${newanimal} zu unterscheiden.`;
+  learnLabel.textContent = `Nenne mir einen Unterschied zwischen ${oldanimal} und ${newanimal}.`;
   learnControls.innerHTML = "";
   const input = document.createElement("input");
   input.type = "text";
@@ -853,7 +853,7 @@ function submitQuestion(raw) {
   if (rest.endsWith("?")) rest = rest.slice(0, -1).trim();
   newtextitems = pron + " " + rest;
 
-  learnLabel.innerHTML = `F&uuml;r ${newanimal}, was ist die Antwort auf &laquo;<span class="q-reminder">${invertForQuestion(pron, rest)}</span>&raquo;?`;
+  learnLabel.innerHTML = `Für ${newanimal}, was ist die Antwort auf «<span class="q-reminder">${invertForQuestion(pron, rest)}</span>»?`;
   phase = 4;
   renderYesNo();
 }
@@ -876,7 +876,7 @@ function finishTeaching(isYes) {
   game.total = t + 2;
   writeData();
 
-  learnLabel.textContent = "Danke. M&ouml;chtest du es noch einmal versuchen?";
+  learnLabel.textContent = "Danke. Möchtest du es noch einmal versuchen?";
   reminderBox.innerHTML = "";
   phase = 1;
   yesPtr = 2; noPtr = 3;
@@ -891,7 +891,7 @@ editLink.addEventListener("click", () => {
   if (phase === 2) {
     const parsed = qparse(edited);
     learnLabel.textContent = parsed.error ? edited + "?" : invertForQuestion(parsed.pron.toLowerCase(), parsed.rest);
-  } else if (phase === 3) learnLabel.textContent = "Ich wei&szlig; es, es ist " + edited + ". Stimmt das?";
+  } else if (phase === 3) learnLabel.textContent = "Ich weiß es, es ist " + edited + ". Stimmt das?";
   writeData();
 });
 
@@ -900,9 +900,9 @@ editLink.addEventListener("click", () => {
 // Writing screen
 // ==================================================================
 function startWriting() {
-  writingTitle.textContent = "Alles &uuml;ber " + game.topic;
+  writingTitle.textContent = "Alles über " + game.topic;
   animalSelect.innerHTML = "";
-  const placeholder = game.countable ? "W&auml;hle ein " : "W&auml;hle eine Art ";
+  const placeholder = game.countable ? "Wähle ein " : "Wähle eine Art ";
   essayBox.textContent = placeholder + game.super1 + " aus der Liste, und hier erscheint ein Text dazu.";
 
   const placeholderOpt = document.createElement("option");

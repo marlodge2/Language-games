@@ -636,11 +636,11 @@ function buildOwnCategory() {
 
   let pron, rest;
   while (true) {
-    const f = prompt(`Dame una pregunta de SÍ/NO para distinguir ${b} de ${d}. (Empieza con ÉL, ELLA o ESO.)`);
+    const f = prompt(`Dime una diferencia entre ${b} ${yOrE(d)} ${d}. (Empieza con ÉL, ELLA o ESO.)`);
     if (!f) return null;
     const parsed = qparse(f);
     if (parsed.error === null) { pron = parsed.pron; rest = parsed.rest; break; }
-    alert("La pregunta debe empezar con ÉL, ELLA o ESO, seguido del verbo. Inténtalo de nuevo.");
+    alert("La frase debe empezar con ÉL, ELLA o ESO, seguido del verbo. Inténtalo de nuevo.");
   }
   if (rest.endsWith("?")) rest = rest.slice(0, -1).trim();
 
@@ -804,10 +804,15 @@ function beginTeaching(fromYesBranch) {
   input.setSelectionRange(input.value.length, input.value.length);
 }
 
+// "y" becomes "e" before an i- sound: "Pedro e Isabel", but "agua y hielo".
+function yOrE(next) {
+  return /^h?[ií]/i.test(next) && !/^h?i[aeoáéó]/i.test(next) ? "e" : "y";
+}
+
 function submitAnimal(raw) {
   newanimal = raw.trim();
   if (newanimal.length <= 2) return;
-  learnLabel.textContent = `Dame una pregunta para distinguir ${oldanimal} de ${newanimal}.`;
+  learnLabel.textContent = `Dime una diferencia entre ${oldanimal} ${yOrE(newanimal)} ${newanimal}.`;
   learnControls.innerHTML = "";
   const input = document.createElement("input");
   input.type = "text";

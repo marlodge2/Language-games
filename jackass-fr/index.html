@@ -638,11 +638,11 @@ function buildOwnCategory() {
 
   let pron, rest;
   while (true) {
-    const f = prompt(`Donnez-moi une question OUI/NON pour distinguer ${b} de ${d}. (Commencez par IL, ELLE ou ÇA.)`);
+    const f = prompt(`Donnez-moi une différence entre ${b} et ${d}. (Commencez par IL, ELLE ou ÇA.)`);
     if (!f) return null;
     const parsed = qparse(f);
     if (parsed.error === null) { pron = parsed.pron; rest = parsed.rest; break; }
-    alert("La question doit commencer par IL, ELLE ou ÇA, suivi du verbe. Réessayez.");
+    alert("La phrase doit commencer par IL, ELLE ou ÇA, suivi du verbe. Réessayez.");
   }
   if (rest.endsWith("?")) rest = rest.slice(0, -1).trim();
 
@@ -809,7 +809,7 @@ function beginTeaching(fromYesBranch) {
 function submitAnimal(raw) {
   newanimal = raw.trim();
   if (newanimal.length <= 2) return;
-  learnLabel.textContent = `Donnez-moi une question pour distinguer ${oldanimal} de ${newanimal}.`;
+  learnLabel.textContent = `Donnez-moi une différence entre ${oldanimal} et ${newanimal}.`;
   learnControls.innerHTML = "";
   const input = document.createElement("input");
   input.type = "text";
