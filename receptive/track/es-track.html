@@ -1149,6 +1149,18 @@ function beep(freq, dur, type){
   }catch(e){ /* audio not available, ignore */ }
 }
 
+// Read a clue aloud (when sound is on), dropping the "3: " number prefix.
+// A new clue cuts off one that's still being read.
+function speakClue(text){
+  if(!soundOn || !("speechSynthesis" in window)) return;
+  const words = text.replace(/^\s*\d+:\s*/, "");
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(words);
+  u.lang = "es-ES";
+  u.rate = 0.9;
+  window.speechSynthesis.speak(u);
+}
+
 function buildMap(){
   const railLayer = $("railLayer");
   const nodeLayer = $("nodeLayer");
@@ -1287,6 +1299,7 @@ function getClue(){
   const before = game.deduced.slice();
   game.getClue();
   renderClueLog();
+  speakClue(game.store[game.lastclue]);
   // chime softly if a new deduction happened
   for(let i=1;i<=8;i++){
     if(!before[i] && game.deduced[i]) beep(880,0.1,"sine");
@@ -1334,6 +1347,7 @@ function finishGame(found){
 
 function newGame(){
   game = new TrackGame({ smart: smartMode });
+  if("speechSynthesis" in window) window.speechSynthesis.cancel();
   ended = false;
   selectedPos = null;
   game.onDeduce = () => {}; // handled via diff in getClue()
@@ -1360,6 +1374,7 @@ $("pickerBackdrop").addEventListener("click", (e) => { if(e.target.id==="pickerB
 $("soundBtn").addEventListener("click", () => {
   soundOn = !soundOn;
   $("soundBtn").textContent = soundOn ? "🔊" : "🔇";
+  if(!soundOn && "speechSynthesis" in window) window.speechSynthesis.cancel();
 });
 $("smartBtn").addEventListener("click", () => {
   smartMode = !smartMode;
