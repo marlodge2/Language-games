@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ไม้กระดก — ปริศนาแบบพิมพ์ (Seesaw, printable)</title>
+<style>
+  :root {
+    --color-bg: #f6f5f1;
+    --color-surface: #ffffff;
+    --color-text: #22262b;
+    --color-muted: #5b6570;
+    --color-border: #e3e0d8;
+    --color-accent: #0e8c62;
+    --color-accent-dark: #0a6b4a;
+    --shadow-sm: 0 2px 6px rgba(0,0,0,0.08);
+   
+    --shadow-md: 0 4px 14px rgba(0,0,0,0.12);
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Noto Sans Thai", "Thonburi", "Tahoma", sans-serif;
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  .toolbar { max-width: 900px; margin: 0 auto; padding: 28px 20px 20px; }
+  .toolbar h1 { font-size: 26px; margin: 0 0 4px; color: var(--color-accent-dark); }
+  .toolbar .sub { font-size: 14px; color: var(--color-muted); line-height: 1.5; max-width: 640px; margin: 0 0 20px; }
+
+  .controls {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    padding: 16px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: flex-end;
+  }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--color-muted); }
+  .field input[type=number] { width: 80px; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--color-border); font-size: 14px; }
+  .field select { padding: 8px 10px; border-radius: 6px; border: 1px solid var(--color-border); font-size: 14px; font-family: inherit; }
+  .field label.chk { flex-direction: row; align-items: center; display: flex; gap: 8px; text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--color-text); }
+
+  button { font-family: inherit; cursor: pointer; border: none; border-radius: 8px; font-weight: 600; }
+  .btn-primary { background: var(--color-accent); color: #fff; padding: 10px 18px; font-size: 14px; }
+  .btn-primary:hover { background: var(--color-accent-dark); }
+  .btn-ghost { background: transparent; color: var(--color-accent-dark); border: 1px solid var(--color-border); padding: 9px 14px; font-size: 13px; }
+  .btn-ghost:hover { border-color: var(--color-accent); }
+  .toolbar-actions { max-width: 900px; margin: 14px auto 0; padding: 0 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .empty-note { max-width: 900px; margin: 30px auto; padding: 0 20px; color: var(--color-muted); font-size: 14px; }
+
+  .sheets { max-width: 900px; margin: 24px auto 60px; padding: 0 20px; }
+  .sheet {
+    background: var(--color-surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    padding: 40px 46px;
+    margin-bottom: 30px;
+  }
+  .sheet-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--color-text); padding-bottom: 10px; margin-bottom: 20px; }
+  .sheet-head .title { font-size: 20px; font-weight: 700; letter-spacing: 1px; }
+  .sheet-head .puzno { font-size: 13px; color: var(--color-muted); }
+
+  .avatars-row { display: flex; justify-content: center; gap: 12px; flex-wrap: nowrap; margin-bottom: 22px; }
+  .avatar-card { text-align: center; flex: 1 1 0; min-width: 0; max-width: 120px; }
+  .avatar-img {
+    display: block;
+    width: 100%;
+    max-width: 64px;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 0 auto 6px;
+    border: 2px solid var(--color-border);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .avatar-name { font-weight: 700; font-size: 13px; }
+  .avatar-weight { font-size: 12px; color: var(--color-muted); margin-top: 2px; }
+
+  .clue-instr { font-size: 13px; color: var(--color-muted); text-align: center; margin-bottom: 14px; font-style: italic; }
+  ol.clues { font-size: 14px; line-height: 1.9; columns: 2; column-gap: 32px; padding-left: 20px; margin: 0; }
+  ol.clues li { break-inside: avoid; padding-right: 8px; }
+  .rules { margin-top: 28px; padding-top: 10px; border-top: 1px solid var(--color-border); font-size: 12px; line-height: 1.5; color: var(--color-muted); }
+
+  .solutions-sheet .sol-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 30px; }
+  .sol-entry { display: flex; justify-content: space-between; border-bottom: 1px solid var(--color-border); padding-bottom: 6px; font-size: 14px; }
+  .sol-entry .name { font-weight: 700; }
+
+  footer.credit { max-width: 900px; margin: 0 auto 40px; padding: 0 20px; font-size: 12px; color: var(--color-muted); text-align: center; line-height: 1.6; }
+
+  @media print {
+    body { background: #fff; }
+    .toolbar, .toolbar-actions, .empty-note, footer.credit { display: none !important; }
+    .sheets { max-width: none; margin: 0; padding: 0; }
+    .sheet { box-shadow: none; border-radius: 0; margin: 0; padding: 0.5in; page-break-after: always; }
+    .sheet:last-child { page-break-after: auto; }
+    /* fill the page so the rules summary sits at its foot */
+    .sheet.puzzle-sheet { box-sizing: border-box; min-height: 8.5in; display: flex; flex-direction: column; }
+    .sheet.puzzle-sheet .rules { margin-top: auto; }
+    @page { margin: 0.4in; }
+  }
+</style>
+ <!-- Privacy-friendly analytics by Plausible -->
+    <script
+      async
+      src="https://plausible.io/js/pa-VNPOVeguAik3r5b6-1YbT.js"
+    ></script>
+    <script>
+      ((window.plausible =
+        window.plausible ||
+        function () {
+          (plausible.q = plausible.q || []).push(arguments);
+        }),
+        (plausible.init =
+          plausible.init ||
+          function (i) {
+            plausible.o = i || {};
+          }));
+      plausible.init();
+  </script>
+</head>
+<body>
+
+  <div class="toolbar">
+    <h1>ไม้กระดก — ปริศนาแบบพิมพ์</h1>
+    <p class="sub">
+      สร้างปริศนาไม้กระดกแบบกระดาษ: มีรูปเด็กหกคน บอกน้ำหนักของบางคน และมีผลการชั่งน้ำหนัก
+      ที่พอให้คำนวณหาน้ำหนักของทุกคนได้ &mdash; พร้อมหน้าเฉลยท้ายชุด สั่งพิมพ์หรือบันทึกเป็น PDF ได้
+    </p>
+
+    <div class="controls">
+      <div class="field">
+        <label for="numPuzzles">จำนวนปริศนา</label>
+        <input type="number" id="numPuzzles" min="1" max="20" value="4">
+      </div>
+      <div class="field">
+        <label for="difficulty">ระดับความยาก</label>
+        <select id="difficulty">
+          <option value="easy">ง่าย (รู้น้ำหนัก 3 คน)</option>
+          <option value="moderate" selected>ปานกลาง (รู้น้ำหนัก 2 คน)</option>
+          <option value="hard">ยาก (รู้น้ำหนัก 1 คน)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="chk"><input type="checkbox" id="includeSolutions" checked> ใส่หน้าเฉลย</label>
+      </div>
+      <button class="btn-primary" id="generateBtn">สร้างปริศนา</button>
+    </div>
+  </div>
+
+  <div class="toolbar-actions" id="downloadActions" style="display:none;">
+    <button class="btn-ghost" id="printBtn">พิมพ์ / บันทึกเป็น PDF</button>
+  </div>
+
+  <div class="empty-note" id="emptyNote">ยังไม่มีปริศนา — เลือกจำนวนด้านบน แล้วกด “สร้างปริศนา”</div>
+
+  <div class="sheets" id="sheets"></div>
+
+  <footer class="credit">
+    ไม้กระดก (SEESAW) &middot; โดย John Higgins, 2026 &middot; ฉบับภาษาไทยสำหรับพิมพ์ ธันวาคม 2026<br>
+    <a href="seesaw-print.html">English printable version</a> &middot; <a href="Thai-Seesaw.html">เล่นออนไลน์ (play online)</a>
+  </footer>
+
+<script>
+// ---------------------------
+// GAME DATA (same roster as the live version)
+// ---------------------------
+const CHILD_NAMES = ["ALICE", "BEN", "CHARLIE", "DAVID", "EMMA", "FRED"];
+// Thai nicknames, same as the online Thai game (avatar files keep the English names)
+const displayNames = { ALICE: "ปลา", BEN: "หมู", CHARLIE: "ไก่", DAVID: "เป็ด", EMMA: "กบ", FRED: "นก" };
+function dn(name) { return displayNames[name] || name; }
+const WEIGHT_MIN = 20, WEIGHT_MAX = 30;
+
+function randInt(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+
+function weightsValid(weights) {
+  const counts = {};
+  weights.forEach(w => counts[w] = (counts[w] || 0) + 1);
+  let pairCount = 0;
+  for (const w in counts) {
+    if (counts[w] > 2) return false;
+    if (counts[w] === 2) pairCount++;
+  }
+  return pairCount <= 2;
+}
+
+function generateWeights() {
+  let weights;
+  do {
+    weights = [];
+    for (let i = 0; i < CHILD_NAMES.length; i++) {
+      weights.push(randInt(WEIGHT_MIN, WEIGHT_MAX));
+    }
+  } while (!weightsValid(weights));
+  return weights;
+}
+
+// ---------------------------
+// CLUE BUCKETS — same qualitative bands as the live game
+// ---------------------------
+function bucketKey(diff) {
+  if (diff === 0) return "0";
+  const abs = Math.abs(diff);
+  const mag = abs <= 3 ? "1" : abs <= 6 ? "2" : "3";
+  return (diff > 0 ? "+" : "-") + mag;
+}
+
+function clueSentence(nameA, nameB, key) {
+  // same wording as the online Thai game: "ปลาหนักกว่าหมู นิดหน่อย"
+  const a = dn(nameA), b = dn(nameB);
+  if (key === "0") return `${a}กับ${b}หนักเท่ากัน`;
+  const verb = key[0] === "+" ? "หนักกว่า" : "เบากว่า";
+  const degree = key[1] === "1" ? " นิดหน่อย" : key[1] === "3" ? " มาก" : "";
+  return `${a}${verb}${b}${degree}`;
+}
+
+// ---------------------------
+// PUZZLE GENERATION — adds weighings one at a time until the
+// clue set, together with the one revealed weight, pins every
+// child's weight down to a single possible value.
+// ---------------------------
+function buildAllCombos(min, max, n) {
+  const range = [];
+  for (let v = min; v <= max; v++) range.push(v);
+  let combos = [[]];
+  for (let k = 0; k < n; k++) {
+    const next = [];
+    for (const c of combos) {
+      for (const v of range) next.push(c.concat([v]));
+    }
+    combos = next;
+  }
+  return combos;
+}
+
+function shuffled(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = randInt(0, i);
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function makePuzzle(revealCount) {
+  for (let attempt = 0; attempt < 50; attempt++) {
+    const weights = generateWeights();
+    const n = CHILD_NAMES.length;
+    const allIdxs = shuffled([...Array(n).keys()]);
+    const revealedIdxs = allIdxs.slice(0, revealCount);
+    const unknownIdxs = allIdxs.slice(revealCount).sort((a, b) => a - b);
+
+    // All candidate weighings (every pair of children), in random order —
+    // except pairs where both weights are already revealed, since comparing
+    // two known weights gives no new information.
+    const pairPool = [];
+    for (let i = 0; i < n; i++) {
+      for (let j = i + 1; j < n; j++) {
+        if (revealedIdxs.includes(i) && revealedIdxs.includes(j)) continue;
+        pairPool.push([i, j]);
+      }
+    }
+    const order = shuffled(pairPool);
+
+    // w(idx, combo): looks up a hypothetical weight for a child, given a
+    // candidate combo of values for the unknown children.
+    function w(idx, combo) {
+      if (revealedIdxs.includes(idx)) return weights[idx];
+      return combo[unknownIdxs.indexOf(idx)];
+    }
+
+    let candidates = buildAllCombos(WEIGHT_MIN, WEIGHT_MAX, unknownIdxs.length);
+    const chosenClues = [];
+
+    for (const [i, j] of order) {
+      const key = bucketKey(weights[i] - weights[j]);
+      chosenClues.push({ i, j, key });
+      candidates = candidates.filter(combo => bucketKey(w(i, combo) - w(j, combo)) === key);
+      if (candidates.length === 1) break;
+    }
+
+    if (candidates.length === 1) {
+      return { weights, revealedIdxs, clues: chosenClues };
+    }
+    // Otherwise this set of weights happened to be unsolvable even with
+    // every possible weighing (can occasionally happen) — try again.
+  }
+  return null; // exceedingly unlikely, but guard against an infinite loop
+}
+
+// ---------------------------
+// RENDERING
+// ---------------------------
+function renderPuzzleSheet(puzzle, num) {
+  const { weights, revealedIdxs, clues } = puzzle;
+
+  const avatarsHtml = CHILD_NAMES.map((name, i) => `
+    <div class="avatar-card">
+      <img class="avatar-img" src="avatars/${name.toLowerCase()}.png" alt="${dn(name)}">
+      <div class="avatar-name">${dn(name)}</div>
+      <div class="avatar-weight">${revealedIdxs.includes(i) ? weights[i] + " กิโล" : "? กิโล"}</div>
+    </div>
+  `).join("");
+
+  const clueItems = clues.map(c =>
+    `<li>${clueSentence(CHILD_NAMES[c.i], CHILD_NAMES[c.j], c.key)}</li>`
+  ).join("");
+
+  return `
+    <div class="sheet puzzle-sheet">
+      <div class="sheet-head">
+        <div class="title">ไม้กระดก</div>
+        <div class="puzno">ปริศนาข้อที่ ${num}</div>
+      </div>
+      <div class="avatars-row">${avatarsHtml}</div>
+      <div class="clue-instr">ใช้ผลการชั่งด้านล่างหาน้ำหนักของเด็กทุกคน</div>
+      <ol class="clues">${clueItems}</ol>
+      <div class="rules">เด็กแต่ละคนหนักเป็นจำนวนกิโลเต็ม ระหว่าง 20 ถึง 30 กิโล “หนักกว่า/เบากว่านิดหน่อย” หมายถึงต่างกัน 1, 2 หรือ 3 กิโล “หนักกว่า/เบากว่า” หมายถึงต่างกัน 4, 5 หรือ 6 กิโล และ “หนักกว่า/เบากว่ามาก” หมายถึงต่างกันมากกว่า 6 กิโล</div>
+    </div>
+  `;
+}
+
+function renderSolutionsSheet(puzzles) {
+  const entries = puzzles.map((puzzle, idx) => {
+    const rows = CHILD_NAMES.map((name, i) =>
+      `<div class="sol-entry"><span class="name">${dn(name)}</span><span>${puzzle.weights[i]} กิโล</span></div>`
+    ).join("");
+    return `<div><div class="puzno" style="margin-bottom:8px;">ปริศนาข้อที่ ${idx + 1}</div><div class="sol-grid">${rows}</div></div>`;
+  }).join("<hr style='margin:22px 0;border:none;border-top:1px solid var(--color-border);'>");
+
+  return `
+    <div class="sheet solutions-sheet">
+      <div class="sheet-head">
+        <div class="title">เฉลย</div>
+      </div>
+      ${entries}
+    </div>
+  `;
+}
+
+// ---------------------------
+// UI WIRING
+// ---------------------------
+document.getElementById("generateBtn").addEventListener("click", () => {
+  const count = Math.max(1, Math.min(20, Number(document.getElementById("numPuzzles").value) || 1));
+  const includeSolutions = document.getElementById("includeSolutions").checked;
+  const difficulty = document.getElementById("difficulty").value;
+  const revealCount = difficulty === "easy" ? 3 : difficulty === "moderate" ? 2 : 1;
+
+  const puzzles = [];
+  for (let i = 0; i < count; i++) {
+    const puzzle = makePuzzle(revealCount);
+    if (puzzle) puzzles.push(puzzle);
+  }
+
+  const sheetsHtml = puzzles.map((p, i) => renderPuzzleSheet(p, i + 1)).join("");
+  const solutionsHtml = includeSolutions && puzzles.length ? renderSolutionsSheet(puzzles) : "";
+
+  document.getElementById("sheets").innerHTML = sheetsHtml + solutionsHtml;
+  document.getElementById("emptyNote").style.display = puzzles.length ? "none" : "block";
+  document.getElementById("downloadActions").style.display = puzzles.length ? "flex" : "none";
+});
+
+document.getElementById("printBtn").addEventListener("click", () => window.print());
+</script>
+
+</body>
+</html>
