@@ -88,6 +88,7 @@
   .clue-instr { font-size: 13px; color: var(--color-muted); text-align: center; margin-bottom: 14px; font-style: italic; }
   ol.clues { font-size: 14px; line-height: 1.9; columns: 2; column-gap: 32px; padding-left: 20px; margin: 0; }
   ol.clues li { break-inside: avoid; padding-right: 8px; }
+  .rules { margin-top: 28px; padding-top: 10px; border-top: 1px solid var(--color-border); font-size: 12px; line-height: 1.5; color: var(--color-muted); }
 
   .solutions-sheet .sol-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 30px; }
   .sol-entry { display: flex; justify-content: space-between; border-bottom: 1px solid var(--color-border); padding-bottom: 6px; font-size: 14px; }
@@ -101,6 +102,9 @@
     .sheets { max-width: none; margin: 0; padding: 0; }
     .sheet { box-shadow: none; border-radius: 0; margin: 0; padding: 0.5in; page-break-after: always; }
     .sheet:last-child { page-break-after: auto; }
+    /* fill the page so the rules summary sits at its foot */
+    .sheet.puzzle-sheet { box-sizing: border-box; min-height: 8.5in; display: flex; flex-direction: column; }
+    .sheet.puzzle-sheet .rules { margin-top: auto; }
     @page { margin: 0.4in; }
   }
 </style>
@@ -306,7 +310,7 @@ function renderPuzzleSheet(puzzle, num) {
   ).join("");
 
   return `
-    <div class="sheet">
+    <div class="sheet puzzle-sheet">
       <div class="sheet-head">
         <div class="title">BALANÇOIRE</div>
         <div class="puzno">Puzzle ${num}</div>
@@ -314,6 +318,7 @@ function renderPuzzleSheet(puzzle, num) {
       <div class="avatars-row">${avatarsHtml}</div>
       <div class="clue-instr">Utilisez les indices ci-dessous pour déduire le poids de chacun.</div>
       <ol class="clues">${clueItems}</ol>
+      <div class="rules">Chaque enfant pèse un nombre exact de kilos, entre 20 et 30. « Un peu plus/moins lourd » signifie une différence de 1, 2 ou 3 kilos, « plus/moins lourd » une différence de 4, 5 ou 6 kilos, et « beaucoup plus/moins lourd » une différence de plus de 6 kilos.</div>
     </div>
   `;
 }
