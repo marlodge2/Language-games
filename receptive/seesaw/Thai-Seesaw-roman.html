@@ -522,10 +522,10 @@ function weightsValid(weights, maxPairs) {
 }
 
 function generateWeights(count, min, max) {
-  // Narrow ranges (e.g. hard mode) may not have enough distinct values to
-  // keep duplicates down to 2 pairs, so relax the limit just enough to stay solvable.
+  // At most one pair of children with the same weight. (A range too narrow
+  // for that would need more pairs, so the limit relaxes only in that case.)
   const distinctValues = max - min + 1;
-  const maxPairs = Math.max(2, count - distinctValues);
+  const maxPairs = Math.max(1, count - distinctValues);
 
   let weights;
   do {
@@ -561,9 +561,10 @@ function initGame(level) {
   if (level === "moderate") revealCount = 2;
 
   // Difficulty: weight range (harder difficulty = narrower, closer weights)
-  const [minWeight, maxWeight] = level === "hard" ? [24, 26] : [22, 28];
+  // (hard is 23-28: the narrowest range that still allows at most one equal pair)
+  const [minWeight, maxWeight] = level === "hard" ? [23, 28] : [22, 28];
 
-  // Assign random weights (no more than 2 pairs of identical weights)
+  // Assign random weights (no more than 1 pair of identical weights)
   const weights = generateWeights(childNames.length, minWeight, maxWeight);
   childNames.forEach((name, i) => {
     children.push({ name, weight: weights[i], revealed: false, guesses: [], side: null });

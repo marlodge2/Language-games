@@ -186,7 +186,7 @@ function weightsValid(weights) {
     if (counts[w] > 2) return false;
     if (counts[w] === 2) pairCount++;
   }
-  return pairCount <= 2;
+  return pairCount <= 1; // at most one pair of children with the same weight
 }
 
 function generateWeights() {
@@ -245,8 +245,13 @@ function shuffled(arr) {
   return a;
 }
 
+// Clue limits per difficulty (keyed by how many weights are shown).
+// Puzzles that would need more clues than this are thrown away and redrawn.
+const MAX_CLUES = { 3: 8, 2: 12, 1: 15 };
+
 function makePuzzle(revealCount) {
-  for (let attempt = 0; attempt < 50; attempt++) {
+  const maxClues = MAX_CLUES[revealCount] || 15;
+  for (let attempt = 0; attempt < 300; attempt++) {
     const weights = generateWeights();
     const n = CHILD_NAMES.length;
     const allIdxs = shuffled([...Array(n).keys()]);
@@ -263,7 +268,6 @@ function makePuzzle(revealCount) {
         pairPool.push([i, j]);
       }
     }
-    const order = shuffled(pairPool);
 
     // w(idx, combo): looks up a hypothetical weight for a child, given a
     // candidate combo of values for the unknown children.
@@ -271,22 +275,26 @@ function makePuzzle(revealCount) {
       if (revealedIdxs.includes(idx)) return weights[idx];
       return combo[unknownIdxs.indexOf(idx)];
     }
+    const fits = (combo, clue) => bucketKey(w(clue.i, combo) - w(clue.j, combo)) === clue.key;
 
     let candidates = buildAllCombos(WEIGHT_MIN, WEIGHT_MAX, unknownIdxs.length);
+    let pool = shuffled(pairPool).map(([i, j]) => ({ i, j, key: bucketKey(weights[i] - weights[j]) }));
     const chosenClues = [];
 
-    for (const [i, j] of order) {
-      const key = bucketKey(weights[i] - weights[j]);
-      chosenClues.push({ i, j, key });
-      candidates = candidates.filter(combo => bucketKey(w(i, combo) - w(j, combo)) === key);
-      if (candidates.length === 1) break;
+    // Add weighings one at a time, but only ones that rule something out —
+    // a clue that tells the solver nothing new is skipped, not printed.
+    while (candidates.length > 1) {
+      const clue = pool.find(c => candidates.some(combo => !fits(combo, c)));
+      if (!clue) break;
+      pool = pool.filter(c => c !== clue);
+      chosenClues.push(clue);
+      candidates = candidates.filter(combo => fits(combo, clue));
     }
 
-    if (candidates.length === 1) {
+    if (candidates.length === 1 && chosenClues.length <= maxClues) {
       return { weights, revealedIdxs, clues: chosenClues };
     }
-    // Otherwise this set of weights happened to be unsolvable even with
-    // every possible weighing (can occasionally happen) — try again.
+    // Otherwise unsolvable, or solvable only with too many clues — try again.
   }
   return null; // exceedingly unlikely, but guard against an infinite loop
 }
