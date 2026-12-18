@@ -100,12 +100,14 @@
     body { background: #fff; }
     .toolbar, .toolbar-actions, .empty-note, footer.credit { display: none !important; }
     .sheets { max-width: none; margin: 0; padding: 0; }
-    .sheet { box-shadow: none; border-radius: 0; margin: 0; padding: 0.5in; page-break-after: always; }
+    /* the page margin is built into each sheet's padding, so @page can be 0:
+       with no paper margin, Chrome has nowhere to print its header/footer lines */
+    .sheet { box-shadow: none; border-radius: 0; margin: 0; padding: 0.9in; page-break-after: always; }
     .sheet:last-child { page-break-after: auto; }
     /* fill the page so the rules summary sits at its foot */
     .sheet.puzzle-sheet { box-sizing: border-box; min-height: 8.5in; display: flex; flex-direction: column; }
     .sheet.puzzle-sheet .rules { margin-top: auto; }
-    @page { margin: 0.4in; }
+    @page { margin: 0; }
   }
 </style>
  <!-- Privacy-friendly analytics by Plausible -->
