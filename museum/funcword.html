@@ -177,18 +177,7 @@
     </dl>
 
     <hr />
-    <h4>Page last updated June 2024. Comments welcome: <button type="button" class="contact-me" style="font:inherit; padding:2px 14px; border:1px solid currentColor; border-radius:6px; background:transparent; color:inherit; cursor:pointer;">Contact me</button></h4>
-  <script>
-// "Contact me": the e-mail address is stored back to front in pieces and only
-// put together when the button is clicked, so robots that collect addresses
-// from web pages never see it whole.
-document.querySelectorAll(".contact-me").forEach(function (b) {
-  b.addEventListener("click", function () {
-    var a = ["1egdolram", "moc.liamg"].map(function (s) { return s.split("").reverse().join(""); }).join(String.fromCharCode(64));
-    b.textContent = a; // also show it, for visitors with no e-mail program set up
-    window.location.href = "mai" + "lto:" + a;
-  });
-});
-</script>
+    <h4>Page last updated June 2024. Comments welcome: <button type="button" class="contact-me">Contact me</button></h4>
+  <script src="../contact.js"></script>
 </body>
 </html>
