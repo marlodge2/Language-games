@@ -83,6 +83,9 @@
   .clock-hand-hour { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
   .clock-hand-minute { stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
   .clock-centre { fill: var(--ink); }
+  /* night-to-day shading on the face in focus; the dimmed face stays plain */
+  .clock-face.dim .daylight { display: none; }
+  .clock-hand-hour, .clock-hand-minute { filter: drop-shadow(0 0 1.5px rgba(255,255,255,0.9)); }
 
   .digital {
     text-align: center;
@@ -542,6 +545,32 @@
     circle.setAttribute("cx", 75); circle.setAttribute("cy", 75); circle.setAttribute("r", 70);
     circle.setAttribute("class", "clock-circle");
     svg.appendChild(circle);
+
+    // Daylight shading: thin wedges swept round the dial, so the colour under
+    // the hour hand matches the time of day. AM goes from night at 12
+    // (midnight) to daylight at 12 (noon); PM goes back from daylight to night.
+    var NIGHT = [150, 165, 205], DAY = [255, 243, 196];
+    var isPmFace = svg.id === "pmClock";
+    var shade = document.createElementNS(ns, "g");
+    shade.setAttribute("class", "daylight");
+    var SECTORS = 72, R = 68.5; // R stops just inside the rim's stroke
+    for (var k = 0; k < SECTORS; k++) {
+      var t = (k + 0.5) / SECTORS;
+      if (isPmFace) t = 1 - t;
+      var rgb = NIGHT.map(function (n, c) { return Math.round(n + (DAY[c] - n) * t); });
+      var colour = "rgb(" + rgb.join(",") + ")";
+      var a0 = (k / SECTORS) * 2 * Math.PI, a1 = ((k + 1) / SECTORS) * 2 * Math.PI;
+      var wedge = document.createElementNS(ns, "path");
+      wedge.setAttribute("d",
+        "M75,75 L" + (75 + R * Math.sin(a0)) + "," + (75 - R * Math.cos(a0)) +
+        " A" + R + "," + R + " 0 0 1 " + (75 + R * Math.sin(a1)) + "," + (75 - R * Math.cos(a1)) + " Z");
+      wedge.setAttribute("fill", colour);
+      wedge.setAttribute("stroke", colour); // hides hairline seams between wedges
+      wedge.setAttribute("stroke-width", "0.6");
+      shade.appendChild(wedge);
+    }
+    svg.appendChild(shade);
+
     for (var i = 0; i < 12; i++) {
       var angle = (i * 30) * Math.PI / 180;
       var x1 = 75 + 60 * Math.sin(angle), y1 = 75 - 60 * Math.cos(angle);
