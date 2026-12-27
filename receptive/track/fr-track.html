@@ -1060,7 +1060,10 @@ class TrackGame {
   Makesentence() {
     let num = String(this.thisclue) + ": ";
     if (this.thisclue < 10) num = " " + num;
-    this.sent = num + this.station[this.stat] + this.clause + ".";
+    // French elision before a station name: "d'Or", "qu'Ambre", "d'Hôtel"
+    // (silent h), but "de Houx" (aspirated h keeps "de")
+    const clause = this.clause.replace(/\b(de|que) (?=[AEIOUYÀÂÉÈÊÎÔÛ]|Hô)/g, (m, w) => (w === "de" ? "d'" : "qu'"));
+    this.sent = num + this.station[this.stat] + clause + ".";
     this.thisclue++;
   }
 
