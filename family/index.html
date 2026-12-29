@@ -179,7 +179,7 @@
     <div class="kin-row" data-gen="4"></div>
 
     <label id="speakToggleRow">
-      <input type="checkbox" id="speakToggle" /> <span id="speakToggleLabel">Sound On</span>
+      <input type="checkbox" id="speakToggle" /> <span id="speakToggleLabel">Sound is off</span>
     </label>
 
     <div class="sentence-box" id="sentenceBox"></div>
@@ -459,7 +459,7 @@
   }
 
   function updateSpeakToggleLabel() {
-    speakToggleLabel.textContent = speakEnabled ? "Sound Off" : "Sound On";
+    speakToggleLabel.textContent = speakEnabled ? "Sound is on" : "Sound is off";
   }
 
   function speak(text, lang) {

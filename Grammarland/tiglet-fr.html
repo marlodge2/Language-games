@@ -249,7 +249,7 @@
   </div>
 
   <label id="speakToggleRow">
-    <input type="checkbox" id="speakToggle" /> <span id="speakToggleLabel">Son activé</span>
+    <input type="checkbox" id="speakToggle" /> <span id="speakToggleLabel">Son coupé</span>
   </label>
 
   <form id="inputForm" autocomplete="off">
@@ -459,7 +459,7 @@
   var speakToggleLabel = document.getElementById("speakToggleLabel");
 
   function updateSpeakLabel() {
-    speakToggleLabel.textContent = speakEnabled ? "Son coupé" : "Son activé";
+    speakToggleLabel.textContent = speakEnabled ? "Son activé" : "Son coupé";
   }
 
   if (speechSupported) {

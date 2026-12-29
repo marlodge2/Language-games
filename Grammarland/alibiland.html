@@ -371,7 +371,7 @@
     <div class="card">
       <h2>Transcript</h2>
       <label id="speakToggleRow" style="display:none; font-size:0.85rem; color:var(--ink-dim);">
-        <input type="checkbox" id="speakToggle" /> <span id="speakToggleLabel">Sound On</span>
+        <input type="checkbox" id="speakToggle" /> <span id="speakToggleLabel">Sound is off</span>
       </label>
       <div id="transcript"><div class="empty">No one has been questioned yet.</div></div>
     </div>
@@ -630,7 +630,7 @@
   var speakToggleLabel = $("speakToggleLabel");
 
   function updateSpeakLabel() {
-    speakToggleLabel.textContent = speakEnabled ? "Sound Off" : "Sound On";
+    speakToggleLabel.textContent = speakEnabled ? "Sound is on" : "Sound is off";
   }
 
   if (speechSupported) {

@@ -192,7 +192,7 @@
     </div>
 
     <label id="speakToggleRow">
-      <input type="checkbox" id="speakToggle" /> <span id="speakToggleLabel">Sound On</span>
+      <input type="checkbox" id="speakToggle" /> <span id="speakToggleLabel">Sound is off</span>
     </label>
 
     <div class="sentence-box" id="sentenceBox"></div>
@@ -308,7 +308,7 @@
       hintBrowse: "Click a day, or use the arrows, to see today / tomorrow / yesterday.",
       hintTest: "Type the missing word, letter by letter. Press space if you're stuck.",
       test: "Test me", browse: "Back to browsing", left: "← left", right: "right →",
-      speakOn: "Sound On", speakOff: "Sound Off",
+      speakOn: "Sound is on", speakOff: "Sound is off",
       font: ""
     },
     fr: {
@@ -353,7 +353,7 @@
       hintBrowse: "คลิกวันใดวันหนึ่ง หรือใช้ลูกศร เพื่อดูวันนี้ / พรุ่งนี้ / เมื่อวาน",
       hintTest: "พิมพ์คำที่หายไปทีละตัวอักษร กด space หากติดขัด",
       test: "ทดสอบฉัน", browse: "กลับไปดูเหมือนเดิม", left: "← ซ้าย", right: "ขวา →",
-      speakOn: "เปิดเสียง", speakOff: "ปิดเสียง",
+      speakOn: "เสียงเปิดอยู่", speakOff: "เสียงปิดอยู่",
       font: "'Noto Sans Thai', sans-serif"
     }
   };
@@ -397,7 +397,7 @@
 
   function updateSpeakToggleLabel() {
     var ui = BASE_UI[state.baseKey];
-    speakToggleLabel.textContent = speakEnabled ? ui.speakOff : ui.speakOn;
+    speakToggleLabel.textContent = speakEnabled ? ui.speakOn : ui.speakOff;
   }
 
   function speak(text, lang) {

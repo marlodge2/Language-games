@@ -190,7 +190,7 @@
       </div>
 
       <label id="speakToggleRow" style="display:none;">
-        <input type="checkbox" id="speakToggle" /> <span id="speakToggleLabel">เปิดเสียง</span>
+        <input type="checkbox" id="speakToggle" /> <span id="speakToggleLabel">เสียงปิดอยู่</span>
       </label>
 
       <form id="inputForm" autocomplete="off">
@@ -532,7 +532,7 @@
 
       var speakToggleLabel = document.getElementById("speakToggleLabel");
       function updateSpeakLabel() {
-        speakToggleLabel.textContent = speakEnabled ? "ปิดเสียง" : "เปิดเสียง";
+        speakToggleLabel.textContent = speakEnabled ? "เสียงเปิดอยู่" : "เสียงปิดอยู่";
       }
 
       if (speechSupported) {

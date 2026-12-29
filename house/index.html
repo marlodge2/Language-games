@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HOUSE — rooms of the house in five languages</title>
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-VNPOVeguAik3r5b6-1YbT.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+<style>
+  :root {
+    --bg: #f6f5f1;
+    --surface: #ffffff;
+    --ink: #22262b;
+    --muted: #5b6570;
+    --border: #e3e0d8;
+    --accent: #0e8c62;
+    --accent-dark: #0a6b4a;
+    --accent-light: #d5eee3;
+    --radius: 12px;
+    --shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  #app {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 30px 20px 60px;
+  }
+  h1 { text-align: center; margin-bottom: 4px; letter-spacing: 2px; }
+  .subtitle { text-align: center; color: var(--muted); margin-bottom: 24px; font-size: 0.95rem; }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 22px;
+    margin-bottom: 20px;
+  }
+  .lang-rows {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    margin-bottom: 18px;
+  }
+  .lang-row { display: flex; align-items: center; gap: 10px; }
+  .lang-row label { font-weight: 600; }
+  select {
+    font-size: 1rem;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  /* ---------- the floor plan ---------- */
+  #plan { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
+  #plan .room { fill: #fff; stroke: var(--ink); stroke-width: 2; cursor: pointer; }
+  #plan .room.lawn { fill: #e4efd8; stroke: #9db487; }
+  #plan .room.gravel { fill: #ebe6da; stroke: #b9b09b; }
+  #plan .room.garage { fill: #f3f1ec; }
+  #plan .room:hover { fill: #efece3; }
+  #plan .room.lawn:hover { fill: #d6e7c6; }
+  #plan .room.selected { fill: var(--accent-light); }
+  #plan .plain { fill: #fbfaf7; stroke: var(--ink); stroke-width: 2; }
+  #plan .wall { fill: none; stroke: var(--ink); stroke-width: 5; pointer-events: none; }
+  #plan .deco { pointer-events: none; }
+  #plan .tread { stroke: var(--muted); stroke-width: 1; pointer-events: none; }
+  #plan .label { font-size: 13px; fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+  #plan .room.selected + .label, #plan .label.selected { font-weight: 700; fill: var(--accent-dark); }
+  #plan .floor-btn { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; cursor: pointer; }
+  #plan .floor-btn:hover { fill: #efece3; }
+  #plan .floor-btn.selected { fill: var(--accent); stroke: var(--accent); }
+  #plan .floor-label { font-size: 14px; font-weight: 600; fill: var(--accent-dark); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+  #plan .floor-label.selected { fill: #fff; }
+  #plan .note { font-size: 11px; fill: var(--muted); text-anchor: middle; pointer-events: none; }
+
+  .sentence-box {
+    background: #faf8f2;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin: 18px 0;
+    min-height: 96px;
+    text-align: center;
+  }
+  .sentence-box p { margin: 4px 0; }
+  .sentence-box .gloss-line { font-size: 0.95rem; color: var(--muted); }
+  .sentence-box .word-line { font-size: 1.6rem; font-weight: 600; }
+  .sentence-box .gender-note { font-size: 0.9rem; font-weight: 400; color: var(--muted); }
+  .sentence-box .roman-line { font-size: 1rem; font-style: italic; color: var(--muted); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  #speakToggleRow { display: none; text-align: center; font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
+  .blank-letter {
+    display: inline-block;
+    min-width: 0.6em;
+    border-bottom: 2px solid var(--accent);
+    text-align: center;
+  }
+  .blank-letter.filled { border-bottom-color: transparent; }
+
+  .controls-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+  .controls-row button {
+    font-size: 1rem;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+  }
+  .controls-row button:hover { background: var(--accent-dark); }
+  .controls-row button.secondary {
+    background: var(--surface);
+    color: var(--accent-dark);
+    border: 1px solid var(--border);
+  }
+  .controls-row button.secondary:hover { background: #efece3; }
+  .hint { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 10px; }
+
+  details.about {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+  }
+  details.about summary { cursor: pointer; font-weight: 600; }
+  details.about p { line-height: 1.5; }
+  .footer-link { text-align: center; margin-top: 24px; font-size: 0.9rem; }
+  .footer-link a { color: var(--accent-dark); }
+</style>
+</head>
+<body>
+<div id="app">
+  <h1>HOUSE</h1>
+  <div class="subtitle" id="subtitleText"></div>
+
+  <div class="panel">
+    <div class="lang-rows">
+      <div class="lang-row">
+        <label for="baseSelect" id="speakLabel">I speak:</label>
+        <select id="baseSelect"></select>
+      </div>
+      <div class="lang-row">
+        <label for="langSelect" id="learningLabel">I am learning:</label>
+        <select id="langSelect"></select>
+      </div>
+    </div>
+
+    <svg id="plan" viewBox="0 0 800 570" role="img" aria-label="Floor plan of a two-storey house with garden, garage and drive">
+      <!-- back garden, behind house and garage -->
+      <rect class="room lawn" data-id="garden" x="20" y="20" width="420" height="125" />
+      <text class="label" data-for="garden" x="230" y="82" data-w="200"></text>
+      <g class="deco">
+        <circle cx="70" cy="62" r="22" fill="#c3dbac" stroke="#9db487" />
+        <circle cx="395" cy="100" r="18" fill="#c3dbac" stroke="#9db487" />
+        <rect x="300" y="40" width="70" height="26" rx="4" fill="none" stroke="#9db487" stroke-dasharray="4 3" />
+      </g>
+
+      <!-- ===== GROUND FLOOR ===== -->
+      <rect class="room" data-id="kitchen" x="20" y="150" width="140" height="110" />
+      <text class="label" data-for="kitchen" x="90" y="205" data-w="140"></text>
+
+      <rect class="room" data-id="dining" x="160" y="150" width="140" height="110" />
+      <text class="label" data-for="dining" x="230" y="205" data-w="140"></text>
+
+      <rect class="room" data-id="living" x="20" y="260" width="140" height="150" />
+      <text class="label" data-for="living" x="90" y="335" data-w="140"></text>
+
+      <rect class="room" data-id="toilet" x="160" y="260" width="70" height="55" />
+      <text class="label" data-for="toilet" x="195" y="287" data-w="70"></text>
+
+      <polygon class="room" data-id="hall" points="230,260 250,260 250,380 300,380 300,410 160,410 160,315 230,315" />
+      <text class="label" data-for="hall" x="200" y="360" data-w="80"></text>
+
+      <rect class="room" data-id="stairs" x="250" y="260" width="50" height="120" />
+      <g class="deco">
+        <line class="tread" x1="250" y1="275" x2="300" y2="275" /><line class="tread" x1="250" y1="290" x2="300" y2="290" />
+        <line class="tread" x1="250" y1="305" x2="300" y2="305" /><line class="tread" x1="250" y1="320" x2="300" y2="320" />
+        <line class="tread" x1="250" y1="335" x2="300" y2="335" /><line class="tread" x1="250" y1="350" x2="300" y2="350" />
+        <line class="tread" x1="250" y1="365" x2="300" y2="365" />
+      </g>
+      <text class="label" data-for="stairs" x="275" y="320" data-w="116" transform="rotate(-90 275 320)"></text>
+
+      <rect class="room garage" data-id="garage" x="300" y="150" width="140" height="260" />
+      <g class="deco">
+        <rect x="335" y="250" width="70" height="135" rx="16" fill="none" stroke="#b9b09b" stroke-width="1.5" />
+        <rect x="345" y="275" width="50" height="30" rx="6" fill="none" stroke="#b9b09b" stroke-width="1" />
+      </g>
+      <text class="label" data-for="garage" x="370" y="205" data-w="140"></text>
+
+      <!-- front: garden and drive -->
+      <rect class="room lawn" data-id="garden" x="20" y="410" width="280" height="95" />
+      <rect class="room gravel" data-id="drive" x="300" y="410" width="140" height="95" />
+      <text class="label" data-for="drive" x="370" y="458" data-w="140"></text>
+      <g class="deco">
+        <rect x="190" y="410" width="40" height="95" fill="#ebe6da" stroke="#b9b09b" />
+        <circle cx="60" cy="455" r="16" fill="#c3dbac" stroke="#9db487" />
+        <line x1="10" y1="510" x2="450" y2="510" stroke="#b9b09b" stroke-width="2" />
+      </g>
+
+      <!-- outer walls, with gaps for the front door and garage door -->
+      <path class="wall" d="M190 410 L20 410 L20 150 L440 150 L440 410 L430 410 M310 410 L300 410 L230 410 M300 150 L300 260" />
+      <path class="wall" d="M300 380 L300 410" />
+      <g class="deco" stroke="var(--ink)" stroke-width="1.2" fill="none">
+        <path d="M230 410 A40 40 0 0 0 190 370" stroke-dasharray="3 3" />
+        <line x1="190" y1="410" x2="190" y2="370" />
+        <!-- windows -->
+        <line x1="50" y1="150" x2="120" y2="150" stroke="#fff" stroke-width="3" /><line x1="50" y1="147" x2="120" y2="147" /><line x1="50" y1="153" x2="120" y2="153" />
+        <line x1="190" y1="150" x2="270" y2="150" stroke="#fff" stroke-width="3" /><line x1="190" y1="147" x2="270" y2="147" /><line x1="190" y1="153" x2="270" y2="153" />
+        <line x1="45" y1="410" x2="135" y2="410" stroke="#fff" stroke-width="3" /><line x1="45" y1="407" x2="135" y2="407" /><line x1="45" y1="413" x2="135" y2="413" />
+      </g>
+
+      <!-- ===== FIRST FLOOR (same footprint as the house, no garage) ===== -->
+      <rect class="room" data-id="bedroom" x="500" y="150" width="140" height="140" />
+      <text class="label" data-for="bedroom" x="570" y="220" data-w="140"></text>
+
+      <rect class="room" data-id="bathroom" x="640" y="150" width="140" height="90" />
+      <text class="label" data-for="bathroom" x="710" y="195" data-w="140"></text>
+
+      <rect class="room" data-id="bedroom" x="500" y="290" width="140" height="120" />
+      <text class="label" data-for="bedroom" x="570" y="350" data-w="140"></text>
+
+      <polygon class="plain" points="640,240 780,240 780,260 730,260 730,330 640,330" />
+      <rect class="plain" x="730" y="380" width="50" height="30" />
+
+      <rect class="room" data-id="study" x="640" y="330" width="90" height="80" />
+      <text class="label" data-for="study" x="685" y="370" data-w="90"></text>
+
+      <rect class="room" data-id="stairs" x="730" y="260" width="50" height="120" />
+      <g class="deco">
+        <line class="tread" x1="730" y1="275" x2="780" y2="275" /><line class="tread" x1="730" y1="290" x2="780" y2="290" />
+        <line class="tread" x1="730" y1="305" x2="780" y2="305" /><line class="tread" x1="730" y1="320" x2="780" y2="320" />
+        <line class="tread" x1="730" y1="335" x2="780" y2="335" /><line class="tread" x1="730" y1="350" x2="780" y2="350" />
+        <line class="tread" x1="730" y1="365" x2="780" y2="365" />
+      </g>
+      <text class="label" data-for="stairs" x="755" y="320" data-w="116" transform="rotate(-90 755 320)"></text>
+
+      <rect class="wall" x="500" y="150" width="280" height="260" />
+      <g class="deco" stroke="var(--ink)" stroke-width="1.2" fill="none">
+        <line x1="530" y1="150" x2="610" y2="150" stroke="#fff" stroke-width="3" /><line x1="530" y1="147" x2="610" y2="147" /><line x1="530" y1="153" x2="610" y2="153" />
+        <line x1="530" y1="410" x2="610" y2="410" stroke="#fff" stroke-width="3" /><line x1="530" y1="407" x2="610" y2="407" /><line x1="530" y1="413" x2="610" y2="413" />
+        <line x1="670" y1="150" x2="750" y2="150" stroke="#fff" stroke-width="3" /><line x1="670" y1="147" x2="750" y2="147" /><line x1="670" y1="153" x2="750" y2="153" />
+      </g>
+
+      <!-- floor names: clickable words too -->
+      <rect class="floor-btn" data-id="ground" x="140" y="527" width="180" height="32" rx="16" />
+      <text class="floor-label" data-for="ground" x="230" y="543" data-w="170"></text>
+      <rect class="floor-btn" data-id="first" x="550" y="527" width="180" height="32" rx="16" />
+      <text class="floor-label" data-for="first" x="640" y="543" data-w="170"></text>
+    </svg>
+
+    <div class="sentence-box" id="sentenceBox"></div>
+
+    <div class="controls-row">
+      <button id="testBtn" type="button">Test me</button>
+      <button id="browseBtn" type="button" class="secondary" style="display:none;">Back to browsing</button>
+    </div>
+    <label id="speakToggleRow">
+      <input type="checkbox" id="speakToggle" /> <span id="speakToggleLabel">Sound is off</span>
+    </label>
+    <div class="hint" id="hintText"></div>
+  </div>
+
+  <details class="about">
+    <summary>About this page</summary>
+    <p>
+      An estate agent's plan of an ordinary two-storey house. Click any room, the garden, the garage or
+      the drive (or the floor names underneath) to see the word in the language you are learning, with
+      its translation. The plan itself is labelled in the language you speak. &ldquo;Test me&rdquo; works
+      the same quiet way as <a href="../weekdays/">WEEKDAYS</a> and <a href="../family/">FAMILY</a>:
+      type the word letter by letter, press space if you're stuck, and nothing happens if you get a letter
+      wrong. Accents are optional when you type: <em>e</em> will do for <em>é</em>, <em>u</em> for <em>ü</em>.
+    </p>
+    <p>
+      In French, German and Spanish the article is part of the word to learn, because it carries the
+      gender: <em>la cuisine</em>, <em>die Küche</em>, <em>la cocina</em>. Where French shortens the
+      article to <em>l'</em>, the gender is shown in brackets.
+    </p>
+    <p>
+      Two things to watch for in Thai. Most rooms are <em>hông</em> (room) plus what you do there:
+      <em>hông nawn</em> is a &ldquo;sleep room&rdquo;, <em>hông nâng lên</em> a &ldquo;sit and relax
+      room&rdquo;, <em>hông tham-ngaan</em> a &ldquo;work room&rdquo;. And <em>hông náam</em>, the
+      &ldquo;water room&rdquo;, is both the bathroom and the toilet.
+    </p>
+    <p>
+      The floors are a trap. British English, French, German and Spanish start counting above the
+      ground floor, so the floor with the bedrooms is the <em>first floor</em>, <em>premier étage</em>,
+      <em>erster Stock</em>, <em>primera planta</em>. Thai counts the ground floor as floor one, so the
+      bedrooms are on <em>chán sǎwng</em>, &ldquo;floor two&rdquo;. American English does the same as Thai.
+    </p>
+  </details>
+
+  <p class="footer-link">&larr; <a href="../index.html">Back to main page</a></p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // One entry per clickable item. For each language: w = the word as
+  // learned (with article), l = the short label written on the plan,
+  // g = gender note where French l' hides it, r = Thai romanisation.
+  var ITEMS = {
+    garden:   { en: { w: "garden", l: "Garden" },
+                fr: { w: "le jardin", l: "Jardin" },
+                de: { w: "der Garten", l: "Garten" },
+                es: { w: "el jardín", l: "Jardín" },
+                th: { w: "สวน", l: "สวน", r: "suan" } },
+    kitchen:  { en: { w: "kitchen", l: "Kitchen" },
+                fr: { w: "la cuisine", l: "Cuisine" },
+                de: { w: "die Küche", l: "Küche" },
+                es: { w: "la cocina", l: "Cocina" },
+                th: { w: "ห้องครัว", l: "ห้องครัว", r: "hong khrua" } },
+    dining:   { en: { w: "dining room", l: "Dining room" },
+                fr: { w: "la salle à manger", l: "Salle à manger" },
+                de: { w: "das Esszimmer", l: "Esszimmer" },
+                es: { w: "el comedor", l: "Comedor" },
+                th: { w: "ห้องทานข้าว", l: "ห้องทานข้าว", r: "hong thaan khaao" } },
+    living:   { en: { w: "living room", l: "Living room" },
+                fr: { w: "le salon", l: "Salon" },
+                de: { w: "das Wohnzimmer", l: "Wohnzimmer" },
+                es: { w: "el salón", l: "Salón" },
+                th: { w: "ห้องนั่งเล่น", l: "ห้องนั่งเล่น", r: "hong nang len" } },
+    toilet:   { en: { w: "toilet", l: "Toilet" },
+                fr: { w: "les toilettes", l: "Toilettes" },
+                de: { w: "die Toilette", l: "Toilette" },
+                es: { w: "el aseo", l: "Aseo" },
+                th: { w: "ห้องน้ำ", l: "ห้องน้ำ", r: "hong naam" } },
+    hall:     { en: { w: "hall", l: "Hall" },
+                fr: { w: "l'entrée", l: "Entrée", g: "f" },
+                de: { w: "der Flur", l: "Flur" },
+                es: { w: "el recibidor", l: "Recibidor" },
+                th: { w: "ห้องโถง", l: "ห้องโถง", r: "hong thoong" } },
+    stairs:   { en: { w: "stairs", l: "Stairs" },
+                fr: { w: "l'escalier", l: "Escalier", g: "m" },
+                de: { w: "die Treppe", l: "Treppe" },
+                es: { w: "la escalera", l: "Escalera" },
+                th: { w: "บันได", l: "บันได", r: "ban dai" } },
+    garage:   { en: { w: "garage", l: "Garage" },
+                fr: { w: "le garage", l: "Garage" },
+                de: { w: "die Garage", l: "Garage" },
+                es: { w: "el garaje", l: "Garaje" },
+                th: { w: "โรงรถ", l: "โรงรถ", r: "rong rot" } },
+    drive:    { en: { w: "drive", l: "Drive" },
+                fr: { w: "l'allée", l: "Allée", g: "f" },
+                de: { w: "die Einfahrt", l: "Einfahrt" },
+                es: { w: "el camino de entrada", l: "Camino de entrada" },
+                th: { w: "ทางเข้าบ้าน", l: "ทางเข้าบ้าน", r: "thaang khao baan" } },
+    bedroom:  { en: { w: "bedroom", l: "Bedroom" },
+                fr: { w: "la chambre", l: "Chambre" },
+                de: { w: "das Schlafzimmer", l: "Schlafzimmer" },
+                es: { w: "el dormitorio", l: "Dormitorio" },
+                th: { w: "ห้องนอน", l: "ห้องนอน", r: "hong nawn" } },
+    bathroom: { en: { w: "bathroom", l: "Bathroom" },
+                fr: { w: "la salle de bains", l: "Salle de bains" },
+                de: { w: "das Badezimmer", l: "Badezimmer" },
+                es: { w: "el cuarto de baño", l: "Cuarto de baño" },
+                th: { w: "ห้องน้ำ", l: "ห้องน้ำ", r: "hong naam" } },
+    study:    { en: { w: "study", l: "Study" },
+                fr: { w: "le bureau", l: "Bureau" },
+                de: { w: "das Arbeitszimmer", l: "Arbeitszimmer" },
+                es: { w: "el despacho", l: "Despacho" },
+                th: { w: "ห้องทำงาน", l: "ห้องทำงาน", r: "hong tham ngaan" } },
+    ground:   { en: { w: "ground floor", l: "Ground floor" },
+                fr: { w: "le rez-de-chaussée", l: "Rez-de-chaussée" },
+                de: { w: "das Erdgeschoss", l: "Erdgeschoss" },
+                es: { w: "la planta baja", l: "Planta baja" },
+                th: { w: "ชั้นหนึ่ง", l: "ชั้นหนึ่ง", r: "chan nueng" } },
+    first:    { en: { w: "first floor", l: "First floor" },
+                fr: { w: "le premier étage", l: "Premier étage" },
+                de: { w: "der erste Stock", l: "Erster Stock" },
+                es: { w: "la primera planta", l: "Primera planta" },
+                th: { w: "ชั้นสอง", l: "ชั้นสอง", r: "chan sawng" } }
+  };
+
+  var LANGUAGES = {
+    en: { native: "English", speechLang: "en-GB" },
+    fr: { native: "Français", speechLang: "fr-FR" },
+    de: { native: "Deutsch", speechLang: "de-DE" },
+    es: { native: "Español", speechLang: "es-ES" },
+    th: { native: "ไทย", speechLang: "th-TH", font: "'Noto Sans Thai', sans-serif" }
+  };
+
+  var LANG_NAMES = {
+    en: { en: "English", fr: "French", de: "German", es: "Spanish", th: "Thai" },
+    fr: { en: "anglais", fr: "français", de: "allemand", es: "espagnol", th: "thaïlandais" },
+    de: { en: "Englisch", fr: "Französisch", de: "Deutsch", es: "Spanisch", th: "Thailändisch" },
+    es: { en: "inglés", fr: "francés", de: "alemán", es: "español", th: "tailandés" },
+    th: { en: "อังกฤษ", fr: "ฝรั่งเศส", de: "เยอรมัน", es: "สเปน", th: "ไทย" }
+  };
+
+  var BASE_UI = {
+    en: {
+      subtitle: "rooms of the house, garden, garage and drive, in five languages",
+      speak: "I speak:", learn: "I am learning:",
+      hintBrowse: "Click anywhere on the plan to see the word.",
+      hintTest: "Type the missing word, letter by letter. Press space if you're stuck.",
+      test: "Test me", browse: "Back to browsing", speakOn: "Sound is on", speakOff: "Sound is off",
+      masc: "masculine", fem: "feminine"
+    },
+    fr: {
+      subtitle: "les pièces de la maison, le jardin, le garage et l'allée, en cinq langues",
+      speak: "Je parle :", learn: "J'apprends :",
+      hintBrowse: "Cliquez n'importe où sur le plan pour voir le mot.",
+      hintTest: "Tapez le mot manquant, lettre par lettre. Appuyez sur espace si vous êtes bloqué(e).",
+      test: "Interroge-moi", browse: "Retour à l'exploration", speakOn: "Son activé", speakOff: "Son coupé",
+      masc: "masculin", fem: "féminin"
+    },
+    de: {
+      subtitle: "die Räume des Hauses, Garten, Garage und Einfahrt, in fünf Sprachen",
+      speak: "Ich spreche:", learn: "Ich lerne:",
+      hintBrowse: "Klicken Sie irgendwo auf den Plan, um das Wort zu sehen.",
+      hintTest: "Tippen Sie das fehlende Wort, Buchstabe für Buchstabe. Drücken Sie die Leertaste, wenn Sie nicht weiterkommen.",
+      test: "Teste mich", browse: "Zurück zum Durchsehen", speakOn: "Ton an", speakOff: "Ton aus",
+      masc: "maskulin", fem: "feminin"
+    },
+    es: {
+      subtitle: "las habitaciones de la casa, el jardín, el garaje y la entrada, en cinco idiomas",
+      speak: "Hablo:", learn: "Estoy aprendiendo:",
+      hintBrowse: "Haz clic en cualquier parte del plano para ver la palabra.",
+      hintTest: "Escribe la palabra que falta, letra por letra. Pulsa espacio si te quedas atascado/a.",
+      test: "Ponme a prueba", browse: "Volver a explorar", speakOn: "Sonido activado", speakOff: "Sonido desactivado",
+      masc: "masculino", fem: "femenino"
+    },
+    th: {
+      subtitle: "ห้องต่าง ๆ ในบ้าน สวน โรงรถ และทางเข้าบ้าน ใน 5 ภาษา",
+      speak: "ฉันพูด:", learn: "ฉันกำลังเรียน:",
+      hintBrowse: "คลิกที่ใดก็ได้บนแผนผังเพื่อดูคำศัพท์",
+      hintTest: "พิมพ์คำที่หายไปทีละตัวอักษร กด space หากติดขัด",
+      test: "ทดสอบฉัน", browse: "กลับไปดูเหมือนเดิม", speakOn: "เสียงเปิดอยู่", speakOff: "เสียงปิดอยู่",
+      masc: "เพศชาย", fem: "เพศหญิง"
+    }
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var baseSelect = $("baseSelect"), langSelect = $("langSelect");
+  var plan = $("plan"), sentenceBox = $("sentenceBox");
+  var testBtn = $("testBtn"), browseBtn = $("browseBtn"), hintText = $("hintText");
+
+  var state = { baseKey: "en", langKey: "fr", itemId: "kitchen", mode: "browse", typed: "" };
+
+  /* ---------------- optional text-to-speech ---------------- */
+
+  var speechSupported = "speechSynthesis" in window;
+  var speakEnabled = false;
+  var speakToggle = $("speakToggle"), speakToggleLabel = $("speakToggleLabel");
+  if (speechSupported) {
+    $("speakToggleRow").style.display = "block";
+    try { speakEnabled = localStorage.getItem("house_speak") === "1"; } catch (e) {}
+    speakToggle.checked = speakEnabled;
+    speakToggle.addEventListener("change", function () {
+      speakEnabled = speakToggle.checked;
+      try { localStorage.setItem("house_speak", speakEnabled ? "1" : "0"); } catch (e) {}
+      updateSpeakToggleLabel();
+      if (!speakEnabled) window.speechSynthesis.cancel();
+    });
+  }
+  function updateSpeakToggleLabel() {
+    var ui = BASE_UI[state.baseKey];
+    speakToggleLabel.textContent = speakEnabled ? ui.speakOn : ui.speakOff;
+  }
+  function speak(text, langKey) {
+    if (!speechSupported || !speakEnabled || !text) return;
+    window.speechSynthesis.cancel();
+    setTimeout(function () {
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = LANGUAGES[langKey].speechLang;
+      window.speechSynthesis.speak(u);
+    }, 50);
+  }
+
+  /* ---------------- language menus ---------------- */
+
+  Object.keys(LANGUAGES).forEach(function (key) {
+    var opt = document.createElement("option");
+    opt.value = key;
+    if (key === state.langKey) opt.selected = true;
+    langSelect.appendChild(opt);
+    var b = document.createElement("option");
+    b.value = key;
+    b.textContent = LANGUAGES[key].native;
+    if (key === state.baseKey) b.selected = true;
+    baseSelect.appendChild(b);
+  });
+  function relabelTargetOptions() {
+    var names = LANG_NAMES[state.baseKey];
+    Array.prototype.forEach.call(langSelect.options, function (opt) { opt.textContent = names[opt.value]; });
+  }
+
+  /* ---------------- the plan ---------------- */
+
+  Array.prototype.forEach.call(plan.querySelectorAll("[data-id]"), function (el) {
+    el.addEventListener("click", function () {
+      state.itemId = el.getAttribute("data-id");
+      state.mode = "browse";
+      state.typed = "";
+      render();
+    });
+  });
+
+  // Shrink any label that would overflow its room (German compounds,
+  // Spanish phrases) rather than letting it spill over the walls.
+  function fitLabel(t) {
+    var w = Number(t.getAttribute("data-w")) - 10;
+    var base = t.classList.contains("floor-label") ? 14 : 13;
+    t.style.fontSize = base + "px";
+    var len = t.getComputedTextLength ? t.getComputedTextLength() : 0;
+    if (len > w) t.style.fontSize = (base * w / len).toFixed(1) + "px";
+  }
+
+  function renderPlan() {
+    var baseKey = state.baseKey;
+    plan.style.fontFamily = LANGUAGES[baseKey].font || "";
+    Array.prototype.forEach.call(plan.querySelectorAll("[data-for]"), function (t) {
+      var id = t.getAttribute("data-for");
+      t.textContent = ITEMS[id][baseKey].l;
+      t.classList.toggle("selected", id === state.itemId);
+      fitLabel(t);
+    });
+    Array.prototype.forEach.call(plan.querySelectorAll("[data-id]"), function (el) {
+      el.classList.toggle("selected", el.getAttribute("data-id") === state.itemId);
+    });
+  }
+
+  /* ---------------- the word box ---------------- */
+
+  function testWord() {
+    var e = ITEMS[state.itemId][state.langKey];
+    return e.r || e.w;
+  }
+
+  function renderWord() {
+    var item = ITEMS[state.itemId];
+    var target = item[state.langKey];
+    var ui = BASE_UI[state.baseKey];
+    sentenceBox.innerHTML = "";
+
+    var gloss = document.createElement("p");
+    gloss.className = "gloss-line";
+    gloss.style.fontFamily = LANGUAGES[state.baseKey].font || "";
+    gloss.textContent = item[state.baseKey].w;
+    sentenceBox.appendChild(gloss);
+
+    var main = document.createElement("p");
+    main.className = "word-line";
+    main.style.fontFamily = LANGUAGES[state.langKey].font || "";
+
+    if (state.mode === "test") {
+      var word = testWord();
+      if (target.r) main.style.fontFamily = "";
+      for (var i = 0; i < word.length; i++) {
+        var span = document.createElement("span");
+        span.className = "blank-letter" + (i < state.typed.length ? " filled" : "");
+        span.textContent = i < state.typed.length ? word[i] : (word[i] === " " ? "\u00a0" : "—");
+        main.appendChild(span);
+      }
+      sentenceBox.appendChild(main);
+    } else {
+      main.appendChild(document.createTextNode(target.w));
+      if (target.g) {
+        var g = document.createElement("span");
+        g.className = "gender-note";
+        g.textContent = " (" + (target.g === "m" ? ui.masc : ui.fem) + ")";
+        main.appendChild(g);
+      }
+      sentenceBox.appendChild(main);
+      if (target.r) {
+        var roman = document.createElement("p");
+        roman.className = "roman-line";
+        roman.textContent = target.r;
+        sentenceBox.appendChild(roman);
+      }
+      speak(target.w, state.langKey);
+    }
+  }
+
+  function renderChrome() {
+    var ui = BASE_UI[state.baseKey];
+    document.body.style.fontFamily = LANGUAGES[state.baseKey].font || "";
+    $("subtitleText").textContent = ui.subtitle;
+    $("speakLabel").textContent = ui.speak;
+    $("learningLabel").textContent = ui.learn;
+    testBtn.textContent = ui.test;
+    browseBtn.textContent = ui.browse;
+    hintText.textContent = state.mode === "test" ? ui.hintTest : ui.hintBrowse;
+    relabelTargetOptions();
+    if (speechSupported) updateSpeakToggleLabel();
+  }
+
+  function render() {
+    renderChrome();
+    renderPlan();
+    renderWord();
+    testBtn.style.display = state.mode === "test" ? "none" : "";
+    browseBtn.style.display = state.mode === "test" ? "" : "none";
+  }
+
+  baseSelect.addEventListener("change", function () {
+    state.baseKey = baseSelect.value;
+    render();
+  });
+  langSelect.addEventListener("change", function () {
+    state.langKey = langSelect.value;
+    state.mode = "browse";
+    state.typed = "";
+    render();
+  });
+  testBtn.addEventListener("click", function () {
+    state.mode = "test";
+    state.typed = "";
+    render();
+  });
+  browseBtn.addEventListener("click", function () {
+    state.mode = "browse";
+    state.typed = "";
+    render();
+  });
+
+  // Accents are optional when typing: e matches é, u matches ü, and so on.
+  function plain(c) { return c.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+
+  document.addEventListener("keydown", function (e) {
+    if (state.mode !== "test") return;
+    if (e.metaKey || e.ctrlKey || e.altKey && e.key.length !== 1) return;
+    var word = testWord();
+    if (state.typed.length >= word.length) return;
+    var next = word[state.typed.length];
+    var matched = false;
+    if (e.key === " ") {
+      e.preventDefault();
+      matched = true;
+    } else if (e.key.length === 1 && (e.key.toLowerCase() === next.toLowerCase() || plain(e.key) === plain(next))) {
+      matched = true;
+    }
+    // any other key: nothing happens, deliberately
+    if (!matched) return;
+    state.typed += next;
+    if (state.typed.length >= word.length) {
+      state.mode = "browse";
+      state.typed = "";
+      render();
+    } else {
+      renderWord();
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
