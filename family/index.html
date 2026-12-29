@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>FAMILY — three generations of kinship terms</title>
+<title>FAMILY — five generations of kinship terms</title>
 <!-- Privacy-friendly analytics by Plausible -->
 <script async src="https://plausible.io/js/pa-VNPOVeguAik3r5b6-1YbT.js"></script>
 <script>
@@ -155,7 +155,7 @@
 <body>
 <div id="app">
   <h1>FAMILY</h1>
-  <div class="subtitle">three generations of kinship terms, across six languages</div>
+  <div class="subtitle">five generations of kinship terms, across six languages</div>
 
   <div class="panel">
     <div class="lang-row">
@@ -171,6 +171,12 @@
 
     <h2 class="generation">Your generation</h2>
     <div class="kin-row" data-gen="2"></div>
+
+    <h2 class="generation">Children, nephews and nieces</h2>
+    <div class="kin-row" data-gen="3"></div>
+
+    <h2 class="generation">Grandchildren</h2>
+    <div class="kin-row" data-gen="4"></div>
 
     <label id="speakToggleRow">
       <input type="checkbox" id="speakToggle" /> <span id="speakToggleLabel">Sound On</span>
@@ -201,6 +207,15 @@
       ones &mdash; which side of the family. Older aunts/uncles get the same word (<em>lung</em>/<em>pâa</em>)
       regardless of side; younger ones split into paternal (<em>aa</em>) and maternal (<em>náa</em>).
       Cousins, after all that, are just one word in every language here.
+    </p>
+    <p>
+      Going down the generations, Thai turns the other way and has <em>fewer</em> words than English.
+      <em>Lûuk</em> (child) builds son and daughter (<em>lûuk chaai</em>, <em>lûuk sǎao</em>) and the
+      in-laws (<em>lûuk khǒei</em>, <em>lûuk sa-phái</em>). But <em>lǎan</em> means both nephew/niece and
+      grandchild, so &ldquo;nephew&rdquo; and &ldquo;grandson&rdquo; are the same word: only the context
+      tells you which. Grandparents had four words, depending on side, but grandchildren don't care which
+      side they're on. Every other language here keeps nephew and grandson apart (Spanish
+      <em>sobrino</em> and <em>nieto</em>, for instance).
     </p>
   </details>
 
@@ -236,7 +251,17 @@
     { id: "osis", gen: 2, role: "sibling", age: "older", gender: "f" },
     { id: "ysis", gen: 2, role: "sibling", age: "younger", gender: "f" },
     { id: "cousinM", gen: 2, role: "cousin", gender: "m" },
-    { id: "cousinF", gen: 2, role: "cousin", gender: "f" }
+    { id: "cousinF", gen: 2, role: "cousin", gender: "f" },
+
+    { id: "son", gen: 3, role: "child", gender: "m" },
+    { id: "daughter", gen: 3, role: "child", gender: "f" },
+    { id: "soninlaw", gen: 3, role: "childinlaw", gender: "m" },
+    { id: "dtrinlaw", gen: 3, role: "childinlaw", gender: "f" },
+    { id: "nephew", gen: 3, role: "nephewniece", gender: "m" },
+    { id: "niece", gen: 3, role: "nephewniece", gender: "f" },
+
+    { id: "grandson", gen: 4, role: "grandchild", gender: "m" },
+    { id: "granddtr", gen: 4, role: "grandchild", gender: "f" }
   ];
 
   function describe(node) {
@@ -254,6 +279,11 @@
     if (node.role === "sibling") {
       return "Your " + node.age + " " + (node.gender === "m" ? "brother" : "sister");
     }
+    var m = node.gender === "m";
+    if (node.role === "child") return "Your " + (m ? "son" : "daughter");
+    if (node.role === "childinlaw") return "Your " + (m ? "son-in-law" : "daughter-in-law");
+    if (node.role === "nephewniece") return "Your " + (m ? "nephew" : "niece");
+    if (node.role === "grandchild") return "Your " + (m ? "grandson" : "granddaughter");
     return "A " + (node.gender === "m" ? "male" : "female") + " cousin";
   }
 
@@ -265,6 +295,10 @@
         if (n.role === "parent") return n.gender === "m" ? "Father" : "Mother";
         if (n.role === "auntuncle") return n.gender === "m" ? "Uncle" : "Aunt";
         if (n.role === "sibling") return n.gender === "m" ? "Brother" : "Sister";
+        if (n.role === "child") return n.gender === "m" ? "Son" : "Daughter";
+        if (n.role === "childinlaw") return n.gender === "m" ? "Son-in-law" : "Daughter-in-law";
+        if (n.role === "nephewniece") return n.gender === "m" ? "Nephew" : "Niece";
+        if (n.role === "grandchild") return n.gender === "m" ? "Grandson" : "Granddaughter";
         return "Cousin";
       },
       before: function (n) { return (n.gender === "m" ? "He" : "She") + " is your "; },
@@ -277,6 +311,10 @@
         if (n.role === "parent") return n.gender === "m" ? "père" : "mère";
         if (n.role === "auntuncle") return n.gender === "m" ? "oncle" : "tante";
         if (n.role === "sibling") return n.gender === "m" ? "frère" : "sœur";
+        if (n.role === "child") return n.gender === "m" ? "fils" : "fille";
+        if (n.role === "childinlaw") return n.gender === "m" ? "gendre" : "belle-fille";
+        if (n.role === "nephewniece") return n.gender === "m" ? "neveu" : "nièce";
+        if (n.role === "grandchild") return n.gender === "m" ? "petit-fils" : "petite-fille";
         return n.gender === "m" ? "cousin" : "cousine";
       },
       before: function (n) { return n.gender === "m" ? "Il est ton " : "Elle est ta "; },
@@ -289,6 +327,10 @@
         if (n.role === "parent") return n.gender === "m" ? "Vater" : "Mutter";
         if (n.role === "auntuncle") return n.gender === "m" ? "Onkel" : "Tante";
         if (n.role === "sibling") return n.gender === "m" ? "Bruder" : "Schwester";
+        if (n.role === "child") return n.gender === "m" ? "Sohn" : "Tochter";
+        if (n.role === "childinlaw") return n.gender === "m" ? "Schwiegersohn" : "Schwiegertochter";
+        if (n.role === "nephewniece") return n.gender === "m" ? "Neffe" : "Nichte";
+        if (n.role === "grandchild") return n.gender === "m" ? "Enkel" : "Enkelin";
         return n.gender === "m" ? "Cousin" : "Kusine";
       },
       before: function (n) { return n.gender === "m" ? "Er ist dein " : "Sie ist deine "; },
@@ -301,6 +343,10 @@
         if (n.role === "parent") return n.gender === "m" ? "padre" : "madre";
         if (n.role === "auntuncle") return n.gender === "m" ? "tío" : "tía";
         if (n.role === "sibling") return n.gender === "m" ? "hermano" : "hermana";
+        if (n.role === "child") return n.gender === "m" ? "hijo" : "hija";
+        if (n.role === "childinlaw") return n.gender === "m" ? "yerno" : "nuera";
+        if (n.role === "nephewniece") return n.gender === "m" ? "sobrino" : "sobrina";
+        if (n.role === "grandchild") return n.gender === "m" ? "nieto" : "nieta";
         return n.gender === "m" ? "primo" : "prima";
       },
       before: function (n) { return n.gender === "m" ? "Él es tu " : "Ella es tu "; },
@@ -316,6 +362,10 @@
           return n.side === "p" ? "stric" : "ujak";
         }
         if (n.role === "sibling") return n.gender === "m" ? "brat" : "sestra";
+        if (n.role === "child") return n.gender === "m" ? "sin" : "kći";
+        if (n.role === "childinlaw") return n.gender === "m" ? "zet" : "snaha";
+        if (n.role === "nephewniece") return n.gender === "m" ? "nećak" : "nećakinja";
+        if (n.role === "grandchild") return n.gender === "m" ? "unuk" : "unuka";
         return n.gender === "m" ? "bratić" : "sestrična";
       },
       before: function (n) { return n.gender === "m" ? "On je tvoj " : "Ona je tvoja "; },
@@ -341,6 +391,10 @@
           if (n.age === "older") return n.gender === "m" ? "พี่ชาย" : "พี่สาว";
           return n.gender === "m" ? "น้องชาย" : "น้องสาว";
         }
+        // หลาน covers nephew/niece AND grandchild: only the gloss line tells them apart.
+        if (n.role === "child") return n.gender === "m" ? "ลูกชาย" : "ลูกสาว";
+        if (n.role === "childinlaw") return n.gender === "m" ? "ลูกเขย" : "ลูกสะใภ้";
+        if (n.role === "nephewniece" || n.role === "grandchild") return n.gender === "m" ? "หลานชาย" : "หลานสาว";
         return "ลูกพี่ลูกน้อง";
       },
       roman: function (n) {
@@ -357,6 +411,9 @@
           if (n.age === "older") return n.gender === "m" ? "phii chaai" : "phii saao";
           return n.gender === "m" ? "nawng chaai" : "nawng saao";
         }
+        if (n.role === "child") return n.gender === "m" ? "luuk chaai" : "luuk saao";
+        if (n.role === "childinlaw") return n.gender === "m" ? "luuk khoei" : "luuk saphai";
+        if (n.role === "nephewniece" || n.role === "grandchild") return n.gender === "m" ? "laan chaai" : "laan saao";
         return "luuk phii luuk nawng";
       }
     }
