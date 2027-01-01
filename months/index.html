@@ -111,6 +111,7 @@
   }
   .sentence-box p { margin: 6px 0; font-size: 1.15rem; }
   .sentence-box p.roman-line { margin: 0 0 10px; font-size: 0.95rem; font-style: italic; color: var(--muted); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .correct-line { color: var(--accent-dark); font-weight: 600; }
   #speakToggleRow { display: none; text-align: center; font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; }
   .blank-letter {
     display: inline-block;
@@ -210,8 +211,9 @@
       This uses the same engine as <a href="../weekdays/">WEEKDAYS</a>, a multilingual rebuild of a
       1980s memory-aid program by John Higgins, applied here to the months of the year instead of the
       days of the week: point at a month and see it in context (this month / next month / last month),
-      then test yourself if, but only if, you want to be &mdash; no marks for right answers, no scolding
-      for wrong ones, just silence until you get it right.
+      then test yourself if, but only if, you want to be &mdash; no scolding for
+      wrong letters, just silence until you get it right, and then a plain &ldquo;Correct.&rdquo; Click
+      another month to be tested on it, or go back to browsing.
     </p>
     <p>
       Croatian keeps the same kind of grammar point WEEKDAYS makes with days &mdash; &ldquo;last
@@ -290,6 +292,7 @@
       speak: "I speak:", learn: "I am learning:",
       hintBrowse: "Click a month, or use the arrows, to see this / next / last month.",
       hintTest: "Type the missing word, letter by letter. Press space if you're stuck.",
+      correct: "Correct.", hintDone: "Click another one to be tested on it, or go back to browsing.",
       test: "Test me", browse: "Back to browsing", left: "← left", right: "right →",
       speakOn: "Sound is on", speakOff: "Sound is off",
       font: ""
@@ -299,6 +302,7 @@
       speak: "Je parle :", learn: "J'apprends :",
       hintBrowse: "Cliquez sur un mois, ou utilisez les flèches, pour voir ce mois-ci / le mois prochain / le mois dernier.",
       hintTest: "Tapez le mot manquant, lettre par lettre. Appuyez sur espace si vous êtes bloqué(e).",
+      correct: "Correct.", hintDone: "Cliquez sur un autre pour être interrogé(e) dessus, ou retournez à l'exploration.",
       test: "Interroge-moi", browse: "Retour à l'exploration", left: "← gauche", right: "droite →",
       speakOn: "Son activé", speakOff: "Son coupé",
       font: ""
@@ -308,6 +312,7 @@
       speak: "Ich spreche:", learn: "Ich lerne:",
       hintBrowse: "Klicken Sie auf einen Monat, oder benutzen Sie die Pfeile, um diesen / nächsten / letzten Monat zu sehen.",
       hintTest: "Tippen Sie das fehlende Wort, Buchstabe für Buchstabe. Drücken Sie die Leertaste, wenn Sie nicht weiterkommen.",
+      correct: "Richtig.", hintDone: "Klicken Sie auf ein anderes, um darin getestet zu werden, oder gehen Sie zurück zum Durchsehen.",
       test: "Teste mich", browse: "Zurück zum Durchsehen", left: "← links", right: "rechts →",
       speakOn: "Ton an", speakOff: "Ton aus",
       font: ""
@@ -317,6 +322,7 @@
       speak: "Hablo:", learn: "Estoy aprendiendo:",
       hintBrowse: "Haz clic en un mes, o usa las flechas, para ver este mes / el próximo mes / el mes pasado.",
       hintTest: "Escribe la palabra que falta, letra por letra. Pulsa espacio si te quedas atascado/a.",
+      correct: "Correcto.", hintDone: "Haz clic en otro para ponerte a prueba, o vuelve a explorar.",
       test: "Ponme a prueba", browse: "Volver a explorar", left: "← izquierda", right: "derecha →",
       speakOn: "Sonido activado", speakOff: "Sonido desactivado",
       font: ""
@@ -326,6 +332,7 @@
       speak: "Govorim:", learn: "Učim:",
       hintBrowse: "Kliknite na mjesec, ili koristite strelice, da vidite ovaj / sljedeći / prošli mjesec.",
       hintTest: "Upišite riječ koja nedostaje, slovo po slovo. Pritisnite razmak ako ne znate dalje.",
+      correct: "Točno.", hintDone: "Kliknite na drugi da vas se ispita, ili se vratite na pregledavanje.",
       test: "Testiraj me", browse: "Natrag na pregledavanje", left: "← lijevo", right: "desno →",
       speakOn: "Zvuk uključen", speakOff: "Zvuk isključen",
       font: ""
@@ -335,6 +342,7 @@
       speak: "ฉันพูด:", learn: "ฉันกำลังเรียน:",
       hintBrowse: "คลิกเดือนใดเดือนหนึ่ง หรือใช้ลูกศร เพื่อดูเดือนนี้ / เดือนหน้า / เดือนที่แล้ว",
       hintTest: "พิมพ์คำที่หายไปทีละตัวอักษร กด space หากติดขัด",
+      correct: "ถูกต้อง", hintDone: "คลิกคำอื่นเพื่อทดสอบต่อ หรือกลับไปดูเหมือนเดิม",
       test: "ทดสอบฉัน", browse: "กลับไปดูเหมือนเดิม", left: "← ซ้าย", right: "ขวา →",
       speakOn: "เสียงเปิดอยู่", speakOff: "เสียงปิดอยู่",
       font: "'Noto Sans Thai', sans-serif"
@@ -393,7 +401,10 @@
     }, 50);
   }
 
-  var state = { baseKey: "en", langKey: "en", dayIndex: 0, mode: "browse", typed: "" };
+  var state = { baseKey: "en", langKey: "en", dayIndex: 0, mode: "browse", typed: "", done: false };
+
+  // Typing in progress (test mode, word not yet finished).
+  function testing() { return state.mode === "test" && !state.done; }
 
   // Names of each language as said IN each base language (exonyms) — so
   // the "I am learning" list relabels itself: an English speaker sees
@@ -449,15 +460,15 @@
       btn.className = "day-btn" + (i === state.dayIndex ? " selected" : "");
       btn.textContent = day;
       btn.addEventListener("click", function () {
-        state.dayIndex = i;
-        state.mode = "browse";
+        state.dayIndex = i;  // in test mode this tests the clicked one
         state.typed = "";
+        state.done = false;
         render();
       });
       daysRow.appendChild(btn);
     });
-    leftBtn.disabled = state.mode === "test" || state.dayIndex === 0;
-    rightBtn.disabled = state.mode === "test" || state.dayIndex === lang.days.length - 1;
+    leftBtn.disabled = state.dayIndex === 0;
+    rightBtn.disabled = state.dayIndex === lang.days.length - 1;
   }
 
   function renderSentences() {
@@ -479,7 +490,7 @@
     sentenceBox.innerHTML = "";
 
     var pToday = document.createElement("p");
-    if (state.mode === "test") {
+    if (testing()) {
       var testWord = testWordFor(lang, state.dayIndex);
       var idx = todaySentence.indexOf(day);
       var before = idx >= 0 ? todaySentence.slice(0, idx) : "";
@@ -515,7 +526,7 @@
 
       var rToday = document.createElement("p");
       rToday.className = "roman-line";
-      rToday.textContent = state.mode === "test" ? "" : lang.todayRoman(dayRoman);
+      rToday.textContent = testing() ? "" : lang.todayRoman(dayRoman);
       sentenceBox.appendChild(rToday);
 
       var rTomorrow = document.createElement("p");
@@ -531,7 +542,14 @@
 
     // Never speak the "this month" sentence in test mode — it would just
     // say the blanked word out loud and give the answer away.
-    if (state.mode !== "test") {
+    if (state.done && state.mode === "test") {
+      var pCorrect = document.createElement("p");
+      pCorrect.className = "correct-line";
+      pCorrect.textContent = currentBase().correct;
+      sentenceBox.appendChild(pCorrect);
+    }
+
+    if (!testing()) {
       speak(todaySentence + ". " + tomorrowSentence + ". " + yesterdaySentence, lang);
     } else {
       speak(tomorrowSentence + ". " + yesterdaySentence, lang);
@@ -548,7 +566,7 @@
     browseBtn.textContent = ui.browse;
     leftBtn.innerHTML = ui.left;
     rightBtn.innerHTML = ui.right;
-    hintText.textContent = state.mode === "test" ? ui.hintTest : ui.hintBrowse;
+    hintText.textContent = state.mode === "test" ? (state.done ? ui.hintDone : ui.hintTest) : ui.hintBrowse;
     relabelTargetOptions();
     if (speechSupported) updateSpeakToggleLabel();
   }
@@ -569,16 +587,16 @@
   langSelect.addEventListener("change", function () {
     state.langKey = langSelect.value;
     state.dayIndex = 0;
-    state.mode = "browse";
     state.typed = "";
+    state.done = false;
     render();
   });
 
   leftBtn.addEventListener("click", function () {
     if (state.dayIndex > 0) {
       state.dayIndex--;
-      state.mode = "browse";
       state.typed = "";
+      state.done = false;
       render();
     }
   });
@@ -586,8 +604,8 @@
     var lang = currentLang();
     if (state.dayIndex < lang.days.length - 1) {
       state.dayIndex++;
-      state.mode = "browse";
       state.typed = "";
+      state.done = false;
       render();
     }
   });
@@ -595,11 +613,13 @@
   testBtn.addEventListener("click", function () {
     state.mode = "test";
     state.typed = "";
+    state.done = false;
     render();
   });
   browseBtn.addEventListener("click", function () {
     state.mode = "browse";
     state.typed = "";
+    state.done = false;
     render();
   });
 
@@ -625,9 +645,9 @@
     if (!matched) return;
 
     if (state.typed.length >= testWord.length) {
-      // Full word entered — drop back to browsing automatically.
-      state.mode = "browse";
-      state.typed = "";
+      // Full word entered: say "Correct" and stay in test mode, so another
+      // one can be clicked and tested straight away.
+      state.done = true;
       render();
     } else {
       renderSentences();

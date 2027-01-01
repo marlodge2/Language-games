@@ -102,6 +102,7 @@
   .sentence-box p { margin: 6px 0; font-size: 1.15rem; }
   .sentence-box p.gloss-line { font-size: 0.9rem; color: var(--muted); margin-bottom: 10px; }
   .sentence-box p.roman-line { font-size: 0.95rem; font-style: italic; color: var(--muted); margin-top: 4px; }
+  .correct-line { color: var(--accent-dark); font-weight: 600; }
   #speakToggleRow { display: none; text-align: center; font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; }
   .blank-letter {
     display: inline-block;
@@ -197,7 +198,8 @@
       Uses the same quiet, judgement-free testing approach as <a href="../weekdays/">WEEKDAYS</a> and
       <a href="../months/">MONTHS</a>: click a relative to see the term, click &ldquo;Test me&rdquo; to
       have it blanked out, and type it letter by letter (space reveals a letter if you're stuck). No
-      marks for right answers, no scolding for wrong ones.
+      scolding for wrong letters, just a plain &ldquo;Correct.&rdquo; when the word is finished; then
+      click another relative to be tested on them, or go back to browsing.
     </p>
     <p>
       The real point of this one is the aunts and uncles. English, French, German and Spanish just say
@@ -472,7 +474,10 @@
     }, 50);
   }
 
-  var state = { langKey: "en", nodeId: "pgf", mode: "browse", typed: "" };
+  var state = { langKey: "en", nodeId: "pgf", mode: "browse", typed: "", done: false };
+
+  // Typing in progress (test mode, word not yet finished).
+  function testing() { return state.mode === "test" && !state.done; }
 
   Object.keys(LANGUAGES).forEach(function (key) {
     var opt = document.createElement("option");
@@ -502,9 +507,9 @@
         btn.className = "kin-btn" + (n.id === state.nodeId ? " selected" : "");
         btn.textContent = describe(n).replace(/^Your /, "").replace(/^A /, "a ");
         btn.addEventListener("click", function () {
-          state.nodeId = n.id;
-          state.mode = "browse";
+          state.nodeId = n.id;  // in test mode this tests the clicked one
           state.typed = "";
+          state.done = false;
           render();
         });
         row.appendChild(btn);
@@ -527,7 +532,7 @@
 
     var term = lang.term(node);
 
-    if (state.mode === "test") {
+    if (testing()) {
       // Typing always happens in the script actually used for the test
       // word — Thai's roman spelling for Thai, the target script itself
       // otherwise — so the wrapper text matches whichever one that is.
@@ -560,6 +565,12 @@
         pRoman.textContent = romanSentence;
         sentenceBox.appendChild(pRoman);
       }
+      if (state.done && state.mode === "test") {
+        var pCorrect = document.createElement("p");
+        pCorrect.className = "correct-line";
+        pCorrect.textContent = "Correct.";
+        sentenceBox.appendChild(pCorrect);
+      }
       speak(spoken, lang);
     }
   }
@@ -569,26 +580,30 @@
     renderSentence();
     testBtn.style.display = state.mode === "test" ? "none" : "";
     browseBtn.style.display = state.mode === "test" ? "" : "none";
-    hintText.textContent = state.mode === "test"
+    hintText.textContent = state.mode === "test" && state.done
+      ? "Click another relative to be tested on them, or go back to browsing."
+      : state.mode === "test"
       ? "Type the missing word, letter by letter. Press space if you're stuck."
       : "Click a relative to see the term. Click “Test me” to practise it.";
   }
 
   langSelect.addEventListener("change", function () {
     state.langKey = langSelect.value;
-    state.mode = "browse";
     state.typed = "";
+    state.done = false;
     render();
   });
 
   testBtn.addEventListener("click", function () {
     state.mode = "test";
     state.typed = "";
+    state.done = false;
     render();
   });
   browseBtn.addEventListener("click", function () {
     state.mode = "browse";
     state.typed = "";
+    state.done = false;
     render();
   });
 
@@ -614,8 +629,7 @@
     if (!matched) return;
 
     if (state.typed.length >= testWord.length) {
-      state.mode = "browse";
-      state.typed = "";
+      state.done = true;  // say "Correct" and stay in test mode
       render();
     } else {
       renderSentence();

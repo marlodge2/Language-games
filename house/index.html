@@ -98,6 +98,7 @@
   .sentence-box .word-line { font-size: 1.6rem; font-weight: 600; }
   .sentence-box .gender-note { font-size: 0.9rem; font-weight: 400; color: var(--muted); }
   .sentence-box .roman-line { font-size: 1rem; font-style: italic; color: var(--muted); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .correct-line { color: var(--accent-dark); font-weight: 600; }
   #speakToggleRow { display: none; text-align: center; font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
   .blank-letter {
     display: inline-block;
@@ -283,7 +284,8 @@
       its translation. The plan itself is labelled in the language you speak. &ldquo;Test me&rdquo; works
       the same quiet way as <a href="../weekdays/">WEEKDAYS</a> and <a href="../family/">FAMILY</a>:
       type the word letter by letter, press space if you're stuck, and nothing happens if you get a letter
-      wrong. Accents are optional when you type: <em>e</em> will do for <em>é</em>, <em>u</em> for <em>ü</em>.
+      wrong. When the word is finished you see a plain &ldquo;Correct&rdquo;, and you can click another part
+      of the plan to be tested on that, or go back to browsing. Accents are optional when you type: <em>e</em> will do for <em>é</em>, <em>u</em> for <em>ü</em>.
     </p>
     <p>
       In French, German and Spanish the article is part of the word to learn, because it carries the
@@ -409,6 +411,7 @@
       speak: "I speak:", learn: "I am learning:",
       hintBrowse: "Click anywhere on the plan to see the word.",
       hintTest: "Type the missing word, letter by letter. Press space if you're stuck.",
+      correct: "Correct.", hintDone: "Click another one to be tested on it, or go back to browsing.",
       test: "Test me", browse: "Back to browsing", speakOn: "Sound is on", speakOff: "Sound is off",
       masc: "masculine", fem: "feminine"
     },
@@ -417,6 +420,7 @@
       speak: "Je parle :", learn: "J'apprends :",
       hintBrowse: "Cliquez n'importe où sur le plan pour voir le mot.",
       hintTest: "Tapez le mot manquant, lettre par lettre. Appuyez sur espace si vous êtes bloqué(e).",
+      correct: "Correct.", hintDone: "Cliquez sur un autre pour être interrogé(e) dessus, ou retournez à l'exploration.",
       test: "Interroge-moi", browse: "Retour à l'exploration", speakOn: "Son activé", speakOff: "Son coupé",
       masc: "masculin", fem: "féminin"
     },
@@ -425,6 +429,7 @@
       speak: "Ich spreche:", learn: "Ich lerne:",
       hintBrowse: "Klicken Sie irgendwo auf den Plan, um das Wort zu sehen.",
       hintTest: "Tippen Sie das fehlende Wort, Buchstabe für Buchstabe. Drücken Sie die Leertaste, wenn Sie nicht weiterkommen.",
+      correct: "Richtig.", hintDone: "Klicken Sie auf ein anderes, um darin getestet zu werden, oder gehen Sie zurück zum Durchsehen.",
       test: "Teste mich", browse: "Zurück zum Durchsehen", speakOn: "Ton an", speakOff: "Ton aus",
       masc: "maskulin", fem: "feminin"
     },
@@ -433,6 +438,7 @@
       speak: "Hablo:", learn: "Estoy aprendiendo:",
       hintBrowse: "Haz clic en cualquier parte del plano para ver la palabra.",
       hintTest: "Escribe la palabra que falta, letra por letra. Pulsa espacio si te quedas atascado/a.",
+      correct: "Correcto.", hintDone: "Haz clic en otro para ponerte a prueba, o vuelve a explorar.",
       test: "Ponme a prueba", browse: "Volver a explorar", speakOn: "Sonido activado", speakOff: "Sonido desactivado",
       masc: "masculino", fem: "femenino"
     },
@@ -441,6 +447,7 @@
       speak: "ฉันพูด:", learn: "ฉันกำลังเรียน:",
       hintBrowse: "คลิกที่ใดก็ได้บนแผนผังเพื่อดูคำศัพท์",
       hintTest: "พิมพ์คำที่หายไปทีละตัวอักษร กด space หากติดขัด",
+      correct: "ถูกต้อง", hintDone: "คลิกคำอื่นเพื่อทดสอบต่อ หรือกลับไปดูเหมือนเดิม",
       test: "ทดสอบฉัน", browse: "กลับไปดูเหมือนเดิม", speakOn: "เสียงเปิดอยู่", speakOff: "เสียงปิดอยู่",
       masc: "เพศชาย", fem: "เพศหญิง"
     }
@@ -451,7 +458,10 @@
   var plan = $("plan"), sentenceBox = $("sentenceBox");
   var testBtn = $("testBtn"), browseBtn = $("browseBtn"), hintText = $("hintText");
 
-  var state = { baseKey: "en", langKey: "fr", itemId: "kitchen", mode: "browse", typed: "" };
+  var state = { baseKey: "en", langKey: "fr", itemId: "kitchen", mode: "browse", typed: "", done: false };
+
+  // Typing in progress (test mode, word not yet finished).
+  function testing() { return state.mode === "test" && !state.done; }
 
   /* ---------------- optional text-to-speech ---------------- */
 
@@ -505,9 +515,9 @@
 
   Array.prototype.forEach.call(plan.querySelectorAll("[data-id]"), function (el) {
     el.addEventListener("click", function () {
-      state.itemId = el.getAttribute("data-id");
-      state.mode = "browse";
+      state.itemId = el.getAttribute("data-id");  // in test mode this tests the clicked one
       state.typed = "";
+      state.done = false;
       render();
     });
   });
@@ -559,7 +569,7 @@
     main.className = "word-line";
     main.style.fontFamily = LANGUAGES[state.langKey].font || "";
 
-    if (state.mode === "test") {
+    if (testing()) {
       var word = testWord();
       if (target.r) main.style.fontFamily = "";
       for (var i = 0; i < word.length; i++) {
@@ -584,6 +594,13 @@
         roman.textContent = target.r;
         sentenceBox.appendChild(roman);
       }
+      if (state.done && state.mode === "test") {
+        var ok = document.createElement("p");
+        ok.className = "correct-line";
+        ok.style.fontFamily = LANGUAGES[state.baseKey].font || "";
+        ok.textContent = ui.correct;
+        sentenceBox.appendChild(ok);
+      }
       speak(target.w, state.langKey);
     }
   }
@@ -596,7 +613,7 @@
     $("learningLabel").textContent = ui.learn;
     testBtn.textContent = ui.test;
     browseBtn.textContent = ui.browse;
-    hintText.textContent = state.mode === "test" ? ui.hintTest : ui.hintBrowse;
+    hintText.textContent = state.mode === "test" ? (state.done ? ui.hintDone : ui.hintTest) : ui.hintBrowse;
     relabelTargetOptions();
     if (speechSupported) updateSpeakToggleLabel();
   }
@@ -615,18 +632,20 @@
   });
   langSelect.addEventListener("change", function () {
     state.langKey = langSelect.value;
-    state.mode = "browse";
     state.typed = "";
+    state.done = false;
     render();
   });
   testBtn.addEventListener("click", function () {
     state.mode = "test";
     state.typed = "";
+    state.done = false;
     render();
   });
   browseBtn.addEventListener("click", function () {
     state.mode = "browse";
     state.typed = "";
+    state.done = false;
     render();
   });
 
@@ -650,8 +669,7 @@
     if (!matched) return;
     state.typed += next;
     if (state.typed.length >= word.length) {
-      state.mode = "browse";
-      state.typed = "";
+      state.done = true;  // say "Correct" and stay in test mode
       render();
     } else {
       renderWord();
