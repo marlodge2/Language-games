@@ -80,10 +80,8 @@
     cursor: pointer;
     text-align: left;
   }
-  .column.selected {
-    border-color: #c0392b;
-    box-shadow: 0 0 0 3px rgba(192,57,43,0.25);
-  }
+  #columns .column:hover { border-color: #3366cc; }
+  .column.wrong { border-color: #c0392b; }
   .col-heading {
     font-weight: bold;
     text-align: center;
@@ -99,27 +97,13 @@
     padding: 2px 0;
     color: #1c2331;
   }
-  .col-preview {
-    font-family: "Courier New", monospace;
-    font-size: 0.92em;
-    padding: 2px 0;
-    color: #c0392b;
-    font-weight: bold;
-    letter-spacing: 1px;
-  }
-  .col-preview.correct { color: #1a7a1a; }
+  .col-item.just-added { color: #1a7a1a; font-weight: bold; }
 
   .column.shake { animation: shake 0.3s; }
   @keyframes shake {
     0%, 100% { transform: translateX(0); }
     25% { transform: translateX(-6px); }
     75% { transform: translateX(6px); }
-  }
-
-  .controls-hint {
-    margin-top: 16px;
-    font-size: 0.9em;
-    color: #555;
   }
 
   .fkeys {
@@ -191,9 +175,7 @@
   <h1>SORTSET</h1>
 
   <div class="note">
-    Words appear one at a time. Move the highlight between the three columns with
-    <strong>SPACE</strong>, the arrow keys, or by clicking, then press <strong>ENTER</strong>
-    (or click again) to place the word. Get it right and it joins the list in blue; get it
+    Words appear one at a time. Click the column where the word belongs. Get it right and it joins that list, shown briefly in green; get it
     wrong and you'll hear a beep and can try again. 24 words make up a round &mdash; see how
     fast you can finish.
   </div>
@@ -213,8 +195,6 @@
     </div>
 
     <div class="columns" id="columns"></div>
-
-    <div class="controls-hint">SPACE / arrows / click = MOVE &nbsp;&nbsp; ENTER / click again = CHOOSE</div>
 
     <div class="fkeys">
       <button id="f1Btn">Help</button>
@@ -362,7 +342,6 @@ function startGame(topicIndex) {
     topic,
     round,
     wordIndex: 0,
-    selectedColumn: 0,
     placed: round.lists.map(() => []),
     correct: 0,
     tries: 0,
@@ -402,99 +381,75 @@ function renderWord() {
   wordBox.textContent = `Word ${state.wordIndex + 1}: ${item.word}`;
 }
 
-function renderColumns(feedback) {
+// feedback: "correct" or "wrong" for the column just clicked (fbCol), so the
+// new word can show in green, or the wrong column can shake.
+function renderColumns(feedback, fbCol) {
   columnsEl.innerHTML = "";
   state.round.lists.forEach((list, i) => {
     const col = document.createElement("div");
-    col.className = "column" + (i === state.selectedColumn ? " selected" : "");
-    col.addEventListener("click", () => onColumnClick(i));
+    col.className = "column" + (feedback === "wrong" && i === fbCol ? " wrong shake" : "");
+    col.addEventListener("click", () => chooseColumn(i));
 
     const heading = document.createElement("div");
     heading.className = "col-heading";
     heading.textContent = list.heading;
     col.appendChild(heading);
 
-    state.placed[i].forEach(answer => {
+    state.placed[i].forEach((answer, k) => {
       const line = document.createElement("div");
-      line.className = "col-item";
+      const isNew = feedback === "correct" && i === fbCol && k === state.placed[i].length - 1;
+      line.className = "col-item" + (isNew ? " just-added" : "");
       line.textContent = answer;
       col.appendChild(line);
     });
-
-    if (i === state.selectedColumn) {
-      const preview = document.createElement("div");
-      preview.className = "col-preview" + (feedback === "correct" ? " correct" : "");
-      preview.textContent = "█".repeat(currentItem().word.length);
-      col.appendChild(preview);
-      if (feedback === "wrong") col.classList.add("shake");
-    }
 
     columnsEl.appendChild(col);
   });
 }
 
-function renderAll(feedback) {
+function renderAll(feedback, fbCol) {
   renderTime();
   renderScore();
   renderWord();
-  renderColumns(feedback);
+  renderColumns(feedback, fbCol);
 }
 
 
 // ------------------------------
 // Controls
 // ------------------------------
-function moveSelection(delta) {
-  if (state.paused) return;
-  const n = state.round.lists.length;
-  state.selectedColumn = (state.selectedColumn + delta + n) % n;
-  renderColumns();
-}
-
-function onColumnClick(i) {
-  if (state.paused) return;
-  if (i !== state.selectedColumn) {
-    state.selectedColumn = i;
-    renderColumns();
-  } else {
-    chooseColumn();
-  }
-}
-
-function chooseColumn() {
-  if (state.paused) return;
+function chooseColumn(i) {
+  // "busy" covers the short pause while a correct word shows in green,
+  // so a quick second click can't land on the next word unseen.
+  if (state.paused || state.busy) return;
   const item = currentItem();
   state.tries++;
 
-  if (state.selectedColumn === item.column) {
+  if (i === item.column) {
     state.correct++;
     state.placed[item.column].push(item.answer);
     beep(880, true);
-    renderAll("correct");
+    renderAll("correct", i);
 
     if (state.wordIndex + 1 >= state.round.pool.length) {
+      state.busy = true;
       setTimeout(finishRound, 250);
     } else {
-      state.wordIndex++;
-      state.selectedColumn = 0;
-      setTimeout(() => renderAll(), 200);
+      state.busy = true;
+      setTimeout(() => {
+        state.wordIndex++;
+        state.busy = false;
+        renderAll();
+      }, 400);
     }
   } else {
     state.wrongWords.push(item.word);
     beep(160, false);
-    renderAll("wrong");
+    renderAll("wrong", i);
     renderScore();
   }
 }
 
-document.addEventListener("keydown", (e) => {
-  if (!state || state.paused || summaryOverlay.style.display !== "none") return;
-
-  if (e.key === " ") { e.preventDefault(); moveSelection(1); }
-  else if (e.key === "ArrowRight") { e.preventDefault(); moveSelection(1); }
-  else if (e.key === "ArrowLeft") { e.preventDefault(); moveSelection(-1); }
-  else if (e.key === "Enter") { e.preventDefault(); chooseColumn(); }
-});
 
 
 // ------------------------------
